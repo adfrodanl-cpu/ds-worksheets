@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111316">
+  <meta name="description" content="Інтерактивні робочі аркуші з німецької мови.">
+  <title>DS Worksheets — робочі аркуші</title>
+  <style>
+    :root{color-scheme:dark;--bg:#111316;--panel:#1b1e22;--ink:#f2eee5;--muted:#b8b4aa;--gold:#d7b875;--line:#414147}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 20%,#4b402b55,transparent 36%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(100% - 40px,1000px);margin:0 auto;padding:clamp(64px,12vh,130px) 0 80px}.eyebrow{color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+    h1{font:400 clamp(3rem,8vw,6.3rem)/1 Georgia,"Times New Roman",serif;letter-spacing:-.04em;margin:18px 0 16px}h1 span{color:var(--gold)}.intro{max-width:600px;color:var(--muted);font-size:1.08rem}
+    h2{font:400 1.7rem Georgia,serif;margin:60px 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+    .card{display:block;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.card:hover,.card:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+    .tag{color:var(--gold);font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}.card h3{font:400 1.55rem Georgia,serif;margin:12px 0 8px}.card p{margin:0;color:var(--muted)}.arrow{display:block;color:var(--gold);margin-top:22px}
+    footer{margin-top:70px;color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:20px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">Deutsch lernen · C1</div>
+    <h1>DS <span>Worksheets</span></h1>
+    <p class="intro">Інтерактивні матеріали для вивчення німецької. Оберіть робочий аркуш, щоб почати.</p>
+    <h2>Робочі аркуші</h2>
+    <div class="grid">
+      <a class="card" href="/worksheets/geheimbuende-c1/">
+        <span class="tag">C1 · Lesen · Wortschatz</span>
+        <h3>Geheimbünde</h3>
+        <p>Лексика, читання, дискусія та вправи про таємні товариства й критичне мислення.</p>
+        <span class="arrow">Відкрити аркуш&nbsp; →</span>
+      </a>
+    </div>
+    <footer>Нові робочі аркуші з’являтимуться тут.</footer>
+  </main>
+</body>
+</html>

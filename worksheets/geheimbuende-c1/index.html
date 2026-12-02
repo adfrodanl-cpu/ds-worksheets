@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geheimbünde — Die Macht hinter den Kulissen?</title>
+<style>
+:root{
+ --bg:#111316;--panel:#1b1e22;--panel2:#22262b;--ink:#f2eee5;--muted:#b8b4aa;
+ --gold:#d7b875;--gold2:#f0d79e;--line:#414147;--red:#b76d5d;--green:#92ad91;
+ --serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65}
+a{color:var(--gold2)} button,input,textarea{font:inherit}
+.hero{min-height:78vh;padding:34px clamp(22px,6vw,90px) 70px;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 78% 42%,#4b402b55 0,transparent 38%),linear-gradient(135deg,#17191d,#101114 70%)}
+.hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #d7b87544;border-radius:50%;right:8%;top:18%;box-shadow:0 0 0 28px #d7b8750b,0 0 0 58px #d7b87508}
+.topline{display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--muted);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.brand{color:var(--gold);font-weight:700}
+.hero-inner{position:relative;z-index:1;max-width:950px;margin:12vh auto 0 4vw}
+.kicker{color:var(--gold);text-transform:uppercase;letter-spacing:.24em;font-size:.76rem;font-weight:700}
+h1{font:clamp(3rem,8vw,7.2rem)/.98 var(--serif);font-weight:400;max-width:850px;margin:22px 0}
+h1 em{color:var(--gold2);font-weight:400}
+.subtitle{font:clamp(1.1rem,2vw,1.45rem) var(--serif);color:#d6d0c4;max-width:600px}
+.hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.pill{border:1px solid #756746;padding:7px 13px;border-radius:30px;color:var(--gold2);font-size:.78rem;letter-spacing:.08em}
+nav{position:sticky;top:0;z-index:10;background:#141619ed;backdrop-filter:blur(12px);border-block:1px solid #ffffff12;display:flex;gap:8px;overflow:auto;padding:10px clamp(14px,4vw,60px)}
+nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:.82rem;padding:8px 12px;border-radius:5px}
+nav a:hover,nav a.active{background:#302b21;color:var(--gold2)}
+main{max-width:1120px;margin:auto;padding:20px clamp(18px,4vw,54px) 90px}
+section{padding:64px 0;border-bottom:1px solid var(--line);scroll-margin-top:75px}
+.section-head{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:start;margin-bottom:28px}
+.num{font:2.3rem var(--serif);color:var(--gold);border-top:1px solid var(--gold);padding-top:8px}
+h2{font:clamp(2rem,4vw,3.3rem)/1.08 var(--serif);font-weight:400;margin:0 0 8px}
+.lead{color:var(--muted);margin:0}
+h3{font:1.35rem var(--serif);font-weight:400;color:var(--gold2);margin:26px 0 12px}
+h4{margin:0 0 8px;font-size:1rem;color:var(--gold2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.prompt{background:var(--panel2);padding:18px;border-left:2px solid var(--gold);border-radius:4px}
+.prompt p{margin:0}
+.small-label{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+ul{padding-left:22px} li{padding:4px 0}
+.redemittel{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.token{border:1px solid #62563d;border-radius:5px;padding:7px 11px;color:#ead9b6;background:#29261f;font-family:var(--serif)}
+.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.word{min-height:94px;text-align:left;background:#24272b;border:1px solid var(--line);border-radius:8px;padding:13px;color:var(--ink);cursor:pointer;transition:.2s}
+.word:hover{border-color:var(--gold)}
+.word .de{display:block;font-weight:650}
+.word .ua{display:none;color:var(--gold2);font-size:.9rem;margin-top:7px}
+.word.revealed{background:#302b21;border-color:var(--gold)}
+.word.revealed .ua{display:block}
+.hint{color:var(--muted);font-size:.85rem}
+.collocations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.collocation{padding:13px 15px;border:1px solid var(--line);border-radius:7px;background:#202328}
+.collocation strong{color:var(--gold2)}
+.reading{background:#e8e1d3;color:#25231f;border-radius:12px;padding:clamp(20px,4vw,42px);font:1.05rem/1.85 Georgia,serif}
+.reading h3{color:#715a31;font-size:1.7rem;margin:0 0 16px}
+.reading h4{color:#715a31;font:1.25rem Georgia,serif;margin:22px 0 5px}
+.reading p{margin:8px 0}
+.task-list{display:grid;gap:12px}
+.task{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:17px}
+.task label{display:block;margin-bottom:8px}
+textarea,input[type=text]{width:100%;background:#111316;border:1px solid #55545a;border-radius:6px;color:var(--ink);padding:11px;outline:none}
+textarea:focus,input:focus{border-color:var(--gold)}
+textarea{min-height:84px;resize:vertical}
+.task-number{color:var(--gold);font:1.15rem var(--serif);margin-right:8px}
+.btn{border:1px solid var(--gold);background:transparent;color:var(--gold2);border-radius:6px;padding:10px 16px;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--gold);color:#171717}
+.btn.primary{background:var(--gold);color:#171717;font-weight:700}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.discussion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.discussion label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.discussion input{accent-color:var(--gold);margin-top:6px;transform:scale(1.15)}
+.challenge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.challenge .card{margin:0}
+.progress-wrap{background:#2b2c30;border-radius:20px;height:7px;overflow:hidden;margin-top:8px}
+.progress-bar{height:100%;width:0;background:var(--gold);transition:width .3s}
+.progress-info{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+footer{padding:35px;text-align:center;color:var(--muted);font-size:.8rem}
+.note{border-left:2px solid var(--red);padding:12px 16px;background:#2b2221;color:#e5c9c0;border-radius:4px}
+@media(max-width:720px){.grid,.word-grid,.collocations,.discussion,.challenge{grid-template-columns:1fr}.hero-inner{margin:13vh 0 0}.hero:after{right:-190px}.section-head{grid-template-columns:48px 1fr}.num{font-size:1.8rem}}
+@media print{nav,.btn,.hero-meta,.progress-wrap{display:none!important}body{background:white;color:#111}.hero{min-height:auto;background:white;color:#111;padding:30px}.hero h1,.hero .subtitle{color:#111}main{padding:0}.card,.task,.prompt,.collocation{break-inside:avoid;background:white;color:#111;border-color:#aaa}.reading{break-inside:avoid}.ua{display:block!important}}
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+ <div class="topline"><span class="brand">Dossier C1 / 06</span><span>Sprache · Geschichte · kritisches Denken</span></div>
+ <div class="hero-inner">
+  <div class="kicker">Ein interaktives Lern-Dossier</div>
+  <h1>Geheimbünde:<br><em>Die Macht</em> hinter den Kulissen?</h1>
+  <p class="subtitle">Freimaurer, Illuminaten, rätselhafte Symbole und die Frage, wie wir Fakten von Spekulationen unterscheiden.</p>
+  <div class="hero-meta"><span class="pill">NIVEAU C1</span><span class="pill">LESEVERSTEHEN</span><span class="pill">WORTSCHATZ</span><span class="pill">DISKUSSION</span></div>
+ </div>
+</header>
+<nav>
+ <a href="../../">← Alle Arbeitsblätter</a> <a href="#einstieg">01 Einstieg</a><a href="#wortschatz">02 Wortschatz</a><a href="#lesen">03 Leseverstehen</a><a href="#diskussion">04 Diskussion</a><a href="#challenge">05 Challenge</a><a href="#fall">06 Der Fall</a>
+</nav>
+<main>
+<div class="card" aria-live="polite">
+ <div class="progress-info"><span>Dein Lernfortschritt</span><span id="progressText">0 von 6 Abschnitten</span></div>
+ <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+ <p class="hint">Markiere einen Abschnitt als erledigt, sobald du alle Aufgaben bearbeitet hast.</p>
+ <div class="btnrow"><button class="btn" id="saveBtn">Antworten speichern</button><button class="btn" id="exportBtn">Antworten exportieren</button><button class="btn primary" id="telegramBtn">Antworten senden</button><button class="btn" onclick="window.print()">Dossier drucken</button></div>
+ <p class="hint" id="saveStatus" aria-live="polite"></p><p class="hint" id="telegramStatus" aria-live="polite"></p>
+</div>
+
+<section id="einstieg">
+ <div class="section-head"><div class="num">01</div><div><h2>Einstieg: Zufall oder geheimer Code?</h2><p class="lead">Schau dir die Fragen an und diskutiere. Was steckt hinter unserer Faszination für das Verborgene?</p></div></div>
+ <div class="grid">
+  <div class="prompt"><span class="small-label">Frage 01</span><p>Warum faszinieren uns geheime Gesellschaften?</p></div>
+  <div class="prompt"><span class="small-label">Frage 02</span><p>Warum verbinden manche Menschen bestimmte Symbole mit den Illuminaten?</p></div>
+  <div class="prompt"><span class="small-label">Frage 03</span><p>Wenn berühmte und einflussreiche Menschen einem geschlossenen Club angehören, sollte uns das misstrauisch machen?</p></div>
+  <div class="prompt"><span class="small-label">Frage 04</span><p>Warum glauben Menschen manchmal lieber an eine geheime Erklärung als an Zufall?</p></div>
+ </div>
+ <h3>Redemittel für C1</h3>
+ <div class="redemittel"><span class="token">Es ist durchaus denkbar, dass …</span><span class="token">Das wirft die Frage auf, ob …</span><span class="token">Man sollte nicht vorschnell davon ausgehen, dass …</span><span class="token">Zwischen … und … muss klar unterschieden werden.</span><span class="token">Was auf den ersten Blick wie … erscheint, könnte auch …</span></div>
+ <div class="card"><label><input type="checkbox" class="done" data-section="einstieg"> Abschnitt 01 erledigt</label></div>
+</section>
+
+<section id="wortschatz">
+ <div class="section-head"><div class="num">02</div><div><h2>Wortschatz: Die Welt der Geheimbünde</h2><p class="lead">Klicke auf eine Karte, um die ukrainische Bedeutung aufzudecken. Klicke erneut, um sie wieder zu verdecken.</p></div></div>
+ <div class="word-grid" id="words">
+  <button class="word"><span class="de">der Geheimbund</span><span class="ua">таємне товариство</span></button>
+  <button class="word"><span class="de">die Freimaurerei</span><span class="ua">масонство</span></button>
+  <button class="word"><span class="de">die Freimaurer (Pl.)</span><span class="ua">масони</span></button>
+  <button class="word"><span class="de">die Illuminaten (Pl.)</span><span class="ua">ілюмінати</span></button>
+  <button class="word"><span class="de">die Geheimloge</span><span class="ua">таємна ложа</span></button>
+  <button class="word"><span class="de">das Erkennungszeichen</span><span class="ua">розпізнавальний знак</span></button>
+  <button class="word"><span class="de">das Symbol / die Symbolik</span><span class="ua">символ / символіка</span></button>
+  <button class="word"><span class="de">die Verschwörungstheorie</span><span class="ua">теорія змови</span></button>
+  <button class="word"><span class="de">die Verschwörungserzählung</span><span class="ua">конспірологічна оповідь</span></button>
+  <button class="word"><span class="de">die geheime Absprache</span><span class="ua">таємна домовленість</span></button>
+  <button class="word"><span class="de">die Einflussnahme</span><span class="ua">цілеспрямований вплив</span></button>
+  <button class="word"><span class="de">die Machtelite</span><span class="ua">владна еліта</span></button>
+  <button class="word"><span class="de">im Verborgenen agieren</span><span class="ua">діяти потайки</span></button>
+  <button class="word"><span class="de">etwas verschleiern</span><span class="ua">щось приховувати, маскувати</span></button>
+  <button class="word"><span class="de">etwas anzweifeln</span><span class="ua">ставити щось під сумнів</span></button>
+  <button class="word"><span class="de">einer Spur nachgehen</span><span class="ua">йти слідом, розслідувати версію</span></button>
+  <button class="word"><span class="de">etwas aufdecken</span><span class="ua">викривати, розкривати</span></button>
+  <button class="word"><span class="de">ein Gerücht in Umlauf bringen</span><span class="ua">поширити чутку</span></button>
+  <button class="word"><span class="de">Indizien sammeln</span><span class="ua">збирати непрямі докази</span></button>
+  <button class="word"><span class="de">eine Behauptung belegen</span><span class="ua">підтвердити твердження доказами</span></button>
+ </div>
+ <h3>Kollokationen — полезные словосочетания</h3>
+ <div class="collocations">
+  <div class="collocation"><strong>einem Geheimbund angehören</strong><br>належати до таємного товариства</div>
+  <div class="collocation"><strong>im Hintergrund die Fäden ziehen</strong><br>смикати за ниточки з-за лаштунків</div>
+  <div class="collocation"><strong>Einfluss auf etwas ausüben</strong><br>здійснювати вплив на щось</div>
+  <div class="collocation"><strong>ein Symbol mit etwas in Verbindung bringen</strong><br>пов'язувати символ із чимось</div>
+  <div class="collocation"><strong>Verdacht erregen</strong><br>викликати підозру</div>
+  <div class="collocation"><strong>einer Verschwörungstheorie Glauben schenken</strong><br>повірити в теорію змови</div>
+  <div class="collocation"><strong>zwischen Fakten und Spekulationen unterscheiden</strong><br>розрізняти факти й припущення</div>
+  <div class="collocation"><strong>hinter die Fassade blicken</strong><br>побачити, що ховається за фасадом</div>
+ </div>
+ <div class="card"><label><input type="checkbox" class="done" data-section="wortschatz"> Abschnitt 02 erledigt</label></div>
+</section>
+
+<section id="lesen">
+ <div class="section-head"><div class="num">03</div><div><h2>Leseverstehen: Die Freimaurer und die Illuminaten</h2><p class="lead">Lies den Text aufmerksam. Achte besonders auf historische Fakten und spätere Spekulationen.</p></div></div>
+ <article class="reading">
+  <h3>Zwei Geheimbünde, zwei völlig unterschiedliche Geschichten?</h3>
+  <p>Wenn von geheimen Gesellschaften die Rede ist, fallen häufig zwei Namen: die Freimaurer und die Illuminaten. In Filmen, Büchern und Internetvideos werden sie oft miteinander vermischt. Angeblich treffen sich ihre Mitglieder im Verborgenen, kontrollieren die Politik und beeinflussen das Weltgeschehen. Doch was steckt tatsächlich hinter diesen Vorstellungen?</p>
+  <h4>Die Freimaurer: Symbole, Rituale und ein geschlossenes Netzwerk</h4>
+  <p>Die Freimaurerei entwickelte sich in ihrer modernen Form im frühen 18. Jahrhundert. Ihre Mitglieder organisieren sich in sogenannten Logen. Traditionell spielen dabei Symbole, Rituale, persönliche Entwicklung und die Gemeinschaft eine wichtige Rolle. Zu den bekannten Symbolen gehören Winkelmaß und Zirkel.</p>
+  <p>Dass bestimmte Rituale nicht öffentlich sind, hat die Fantasie vieler Menschen angeregt. Im Laufe der Geschichte wurden Freimaurer deshalb immer wieder verdächtigt, geheime politische Ziele zu verfolgen. Tatsächlich unterscheiden sich die verschiedenen freimaurerischen Organisationen jedoch in ihren Traditionen und Grundsätzen. Die Existenz vertraulicher Rituale ist für sich genommen kein Beweis für eine weltweite Verschwörung.</p>
+  <h4>Die Illuminaten: Eine kurze Geschichte mit langem Nachleben</h4>
+  <p>Der historische Illuminatenorden wurde 1776 von Adam Weishaupt in Bayern gegründet. Die Organisation wollte unter anderem Aufklärung und Vernunft fördern und bestehende Autoritäten kritisch hinterfragen. 1785 wurde der Orden in Bayern verboten.</p>
+  <p>Damit endete die belegte Geschichte dieser konkreten Organisation weitgehend. In der Popkultur entstand jedoch eine ganz andere Vorstellung: Die Illuminaten seien niemals verschwunden, sondern lenkten bis heute heimlich Regierungen, Banken und Medien.</p>
+  <p>Diese Behauptung ist besonders populär, weil sie scheinbar eine einfache Erklärung für komplizierte Ereignisse liefert. Wenn irgendwo ein ungewöhnliches Symbol auftaucht oder mehrere einflussreiche Personen miteinander bekannt sind, interpretieren manche Menschen dies als Hinweis auf einen geheimen Plan. Dabei werden Zusammenhänge häufig angenommen, ohne dass ausreichende Beweise vorliegen.</p>
+  <h4>Warum halten sich solche Theorien so hartnäckig?</h4>
+  <p>Geheimnisse wecken Neugier. Wer glaubt, einen verborgenen Zusammenhang entdeckt zu haben, kann das Gefühl entwickeln, mehr zu wissen als die breite Öffentlichkeit. Außerdem fällt es Menschen manchmal leichter, komplexe Ereignisse auf eine einzige Ursache zurückzuführen, als viele unterschiedliche Faktoren zu berücksichtigen.</p>
+  <p>Das bedeutet allerdings nicht, dass einflussreiche Netzwerke grundsätzlich unproblematisch wären. Es ist durchaus sinnvoll, Machtkonzentration und undurchsichtige Entscheidungsprozesse kritisch zu untersuchen. Entscheidend ist, ob sich eine Behauptung durch überprüfbare Informationen stützen lässt.</p>
+  <p>Die eigentliche Herausforderung besteht also darin, neugierig zu bleiben, ohne jede Vermutung für eine Tatsache zu halten.</p>
+ </article>
+ <h3>Aufgaben zum Text</h3>
+ <h4>A. Verstehe die Hauptaussage.</h4>
+ <div class="task-list">
+  <div class="task"><label><span class="task-number">1.</span>Warum werden Freimaurer und Illuminaten häufig miteinander verwechselt?</label><textarea data-answer="Leseverstehen A1"></textarea></div>
+  <div class="task"><label><span class="task-number">2.</span>Was ist der wichtigste historische Unterschied zwischen den beiden Gruppen?</label><textarea data-answer="Leseverstehen A2"></textarea></div>
+  <div class="task"><label><span class="task-number">3.</span>Warum beweisen geheime Rituale nicht automatisch eine Verschwörung?</label><textarea data-answer="Leseverstehen A3"></textarea></div>
+  <div class="task"><label><span class="task-number">4.</span>Weshalb ist die Vorstellung einer weltweit kontrollierenden Organisation so attraktiv?</label><textarea data-answer="Leseverstehen A4"></textarea></div>
+  <div class="task"><label><span class="task-number">5.</span>Welche Haltung empfiehlt der Text gegenüber geheimen Gesellschaften?</label><textarea data-answer="Leseverstehen A5"></textarea></div>
+ </div>
+ <h4>B. Interpretiere.</h4>
+ <div class="task-list">
+  <div class="task"><label><span class="task-number">1.</span>Warum kann das Gefühl, zu den wenigen Menschen zu gehören, die „die Wahrheit kennen“, besonders attraktiv sein?</label><textarea data-answer="Interpretation B1"></textarea></div>
+  <div class="task"><label><span class="task-number">2.</span>Weshalb werden Symbole im Internet häufig als vermeintliche Beweise interpretiert?</label><textarea data-answer="Interpretation B2"></textarea></div>
+  <div class="task"><label><span class="task-number">3.</span>Wo liegt die Grenze zwischen berechtigter Skepsis und unbegründetem Misstrauen?</label><textarea data-answer="Interpretation B3"></textarea></div>
+ </div>
+ <div class="card"><label><input type="checkbox" class="done" data-section="lesen"> Abschnitt 03 erledigt</label></div>
+</section>
+
+<section id="diskussion">
+ <div class="section-head"><div class="num">04</div><div><h2>Diskussionsrunde: Was wäre, wenn …?</h2><p class="lead">Wähle zwei Fragen und entwickle jeweils ein Argument, ein Gegenargument und eine eigene Schlussfolgerung.</p></div></div>
+ <div class="discussion">
+  <div class="task"><label><input type="checkbox" class="discussion-choice"> Wenn du herausfinden würdest, dass mehrere bekannte Politiker einem geschlossenen Club angehören: Welche Fragen würdest du stellen?</label></div>
+  <div class="task"><label><input type="checkbox" class="discussion-choice"> Sollte es Organisationen geben dürfen, deren Mitglieder und Treffen teilweise geheim bleiben?</label></div>
+  <div class="task"><label><input type="checkbox" class="discussion-choice"> Warum glauben manche Menschen, dass Symbole in Musikvideos oder Filmen geheime Botschaften enthalten?</label></div>
+  <div class="task"><label><input type="checkbox" class="discussion-choice"> Wenn eine Verschwörungstheorie zufällig ein wahres Detail enthält, macht sie das automatisch glaubwürdig?</label></div>
+  <div class="task"><label><input type="checkbox" class="discussion-choice"> Was ist überzeugender: ein spektakulärer Verdacht oder eine unspektakuläre Erklärung mit guten Belegen?</label></div>
+ </div>
+ <p class="hint" id="choiceCount">0 von 2 Fragen ausgewählt</p>
+ <div class="task-list">
+  <div class="task"><h4>Frage 1 — Argument, Gegenargument, Schlussfolgerung</h4><textarea data-answer="Diskussion Frage 1" placeholder="Mein Argument … / Dagegen spricht … / Daraus schließe ich …"></textarea></div>
+  <div class="task"><h4>Frage 2 — Argument, Gegenargument, Schlussfolgerung</h4><textarea data-answer="Diskussion Frage 2" placeholder="Mein Argument … / Dagegen spricht … / Daraus schließe ich …"></textarea></div>
+ </div>
+ <div class="card"><label><input type="checkbox" class="done" data-section="diskussion"> Abschnitt 04 erledigt</label></div>
+</section>
+
+<section id="challenge">
+ <div class="section-head"><div class="num">05</div><div><h2>Sprachliche Challenge — Erkläre es präzise</h2><p class="lead">Erkläre die folgenden Begriffe auf Deutsch, ohne sie direkt zu übersetzen.</p></div></div>
+ <div class="challenge">
+  <div class="card"><h4>im Verborgenen die Fäden ziehen</h4><textarea data-answer="Begriff 1" placeholder="Erklärung auf Deutsch …"></textarea></div>
+  <div class="card"><h4>jemandem blind Glauben schenken</h4><textarea data-answer="Begriff 2" placeholder="Erklärung auf Deutsch …"></textarea></div>
+  <div class="card"><h4>hinter die Fassade blicken</h4><textarea data-answer="Begriff 3" placeholder="Erklärung auf Deutsch …"></textarea></div>
+  <div class="card"><h4>einer Sache auf den Grund gehen</h4><textarea data-answer="Begriff 4" placeholder="Erklärung auf Deutsch …"></textarea></div>
+  <div class="card"><h4>etwas für bare Münze nehmen</h4><textarea data-answer="Begriff 5" placeholder="Erklärung auf Deutsch …"></textarea></div>
+ </div>
+ <div class="card">
+  <h3>Anschließend: Deine Mini-Geschichte</h3>
+  <p>Wähle drei Ausdrücke und verwende sie in einer eigenen kurzen Geschichte über eine Person, die glaubt, ein Geheimnis entdeckt zu haben.</p>
+  <textarea data-answer="Mini-Geschichte" placeholder="Schreibe deine Geschichte hier …" style="min-height:150px"></textarea>
+ </div>
+ <div class="card"><label><input type="checkbox" class="done" data-section="challenge"> Abschnitt 05 erledigt</label></div>
+</section>
+
+<section id="fall">
+ <div class="section-head"><div class="num">06</div><div><h2>Abschluss: Der Fall des mysteriösen Symbols</h2><p class="lead">Ein kleiner Ermittlungsfall. Entwickle mehrere Erklärungen — und prüfe, welche Belege du wirklich brauchst.</p></div></div>
+ <div class="card" style="background:linear-gradient(120deg,#29261f,#1b1e22)">
+  <div class="small-label">Der Fall</div>
+  <h3 style="font-size:1.8rem">Ein Zeichen. Viele Theorien.</h3>
+  <p>Du entdeckst in einem Musikvideo ein ungewöhnliches Symbol. Kurz darauf findest du mehrere Beiträge, die behaupten, es sei ein Erkennungszeichen der Illuminaten.</p>
+  <p><strong>Deine Aufgabe:</strong> Entwickle drei mögliche Erklärungen für das Symbol. Überlege anschließend, welche Informationen du benötigen würdest, um zwischen ihnen zu unterscheiden.</p>
+ </div>
+ <div class="task-list">
+  <div class="task"><h4>Mögliche Erklärung 1</h4><textarea data-answer="Symbol Erklärung 1"></textarea></div>
+  <div class="task"><h4>Mögliche Erklärung 2</h4><textarea data-answer="Symbol Erklärung 2"></textarea></div>
+  <div class="task"><h4>Mögliche Erklärung 3</h4><textarea data-answer="Symbol Erklärung 3"></textarea></div>
+  <div class="task"><h4>Welche Informationen oder Belege würdest du benötigen?</h4><textarea data-answer="Benötigte Belege" style="min-height:120px"></textarea></div>
+ </div>
+ <div class="card">
+  <div class="small-label">Die Abschlussfrage</div>
+  <h3>„Ist es wichtiger, ein Geheimnis aufzudecken, oder zu erkennen, wann man sich von einer spannenden Geschichte täuschen lässt?“</h3>
+  <textarea data-answer="Abschlussreflexion" placeholder="Formuliere deine eigene Schlussfolgerung …" style="min-height:150px"></textarea>
+ </div>
+ <div class="card"><label><input type="checkbox" class="done" data-section="fall"> Abschnitt 06 erledigt</label></div>
+</section>
+</main>
+<footer>GEHEIMBÜNDE · DOSSIER C1 <br>Neugierig bleiben. Behauptungen prüfen. Differenziert denken.</footer>
+<script>
+const words=document.querySelectorAll('.word');
+words.forEach(w=>w.addEventListener('click',()=>w.classList.toggle('revealed')));
+const checks=[...document.querySelectorAll('.done')];
+function updateProgress(){
+ const n=checks.filter(c=>c.checked).length;
+ document.getElementById('progressText').textContent=`${n} von 6 Abschnitten`;
+ document.getElementById('progressBar').style.width=(n/6*100)+'%';
+}
+checks.forEach(c=>c.addEventListener('change',updateProgress));
+const choices=[...document.querySelectorAll('.discussion-choice')];
+function updateChoices(){
+ const n=choices.filter(c=>c.checked).length;
+ document.getElementById('choiceCount').textContent=`${n} von 2 Fragen ausgewählt`;
+ choices.forEach(c=>{if(n>=2&&!c.checked)c.disabled=true;else c.disabled=false});
+}
+choices.forEach(c=>c.addEventListener('change',updateChoices));
+function collect(){
+ const answers={};
+ document.querySelectorAll('[data-answer]').forEach(el=>answers[el.dataset.answer]=el.value);
+ return {answers,completed:checks.filter(c=>c.checked).map(c=>c.dataset.section),selectedDiscussion:choices.map((c,i)=>c.checked?i+1:null).filter(Boolean)};
+}
+function restore(data){
+ if(!data)return;
+ document.querySelectorAll('[data-answer]').forEach(el=>{if(data.answers&&data.answers[el.dataset.answer]!==undefined)el.value=data.answers[el.dataset.answer]});
+ checks.forEach(c=>c.checked=(data.completed||[]).includes(c.dataset.section));
+ choices.forEach((c,i)=>c.checked=(data.selectedDiscussion||[]).includes(i+1));
+ updateProgress();updateChoices();
+}
+document.getElementById('saveBtn').addEventListener('click',()=>{
+ try{localStorage.setItem('geheimbuende-c1',JSON.stringify(collect()));document.getElementById('saveStatus').textContent='Deine Antworten wurden in diesem Browser gespeichert.'}
+ catch(e){document.getElementById('saveStatus').textContent='Speichern ist in diesem Browser nicht verfügbar. Nutze bitte „Antworten exportieren“. '}
+});
+document.getElementById('exportBtn').addEventListener('click',()=>{
+ const d=collect();let out='GEHEIMBÜNDE — DOSSIER C1\n\n';
+ out+='ERLEDIGTE ABSCHNITTE: '+d.completed.join(', ')+'\n';
+ out+='AUSGEWÄHLTE DISKUSSIONSFRAGEN: '+d.selectedDiscussion.join(', ')+'\n\n';
+ for(const [k,v] of Object.entries(d.answers))out+=k+'\n'+(v||'—')+'\n\n';
+ const blob=new Blob([out],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='Geheimbuende_C1_Antworten.txt';a.click();URL.revokeObjectURL(url);
+});
+try{restore(JSON.parse(localStorage.getItem('geheimbuende-c1')))}catch(e){}
+document.getElementById('telegramBtn').addEventListener('click',async()=>{
+ const status=document.getElementById('telegramStatus');const button=document.getElementById('telegramBtn');
+ button.disabled=true;status.textContent='Antworten werden gesendet …';
+ try{
+  const response=await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Geheimbünde · Dossier C1',...collect()})});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'Senden fehlgeschlagen.');
+  status.textContent='Deine Antworten wurden gesendet.';
+ }catch(error){status.textContent=error.message||'Senden nicht möglich. Bitte später erneut versuchen.'}
+ finally{button.disabled=false}
+});
+const sections=[...document.querySelectorAll('main section')];
+const navLinks=[...document.querySelectorAll('nav a')];
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}
+}),{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>

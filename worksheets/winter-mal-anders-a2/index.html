@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10283d">
+<title>Winter mal anders ❄️ · Deutsch A2</title>
+<style>
+:root{--navy:#10283d;--blue:#244d68;--ice:#eaf5fa;--mist:#f5f9fb;--gold:#f4d58d;--ink:#203647;--muted:#657d8c;--line:#d7e5ec;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:16px/1.65 Georgia,serif;background:linear-gradient(180deg,#dcecf4 0,#f4f8fa 520px,#eef5f8 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;z-index:-1;background-image:radial-gradient(circle at 12% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 78% 34%,#fff 0 1.5px,transparent 3px),radial-gradient(circle at 42% 78%,#fff 0 2px,transparent 3px);background-size:170px 170px,230px 230px,280px 280px}
+.garland{height:52px;position:relative;background:#10283d;display:flex;justify-content:center;align-items:flex-start;gap:24px;padding-top:13px;color:#ffe5a5;font:22px sans-serif;letter-spacing:8px}
+.garland:before{content:"";position:absolute;top:0;left:-3%;width:106%;height:31px;border-bottom:2px solid #b9c9c8;border-radius:0 0 50% 50%}
+.hero{min-height:380px;position:relative;display:grid;place-items:center;text-align:center;padding:65px 22px;color:white;background:linear-gradient(90deg,rgba(8,31,49,.76),rgba(10,40,60,.28)),url('https://images.unsplash.com/photo-1418985991508-e47386d96a71?auto=format&fit=crop&w=2000&q=85') center 48%/cover}
+.hero:after{content:"❄  ✧  ❄";position:absolute;bottom:22px;left:0;right:0;color:#fff8dc;font-size:24px;letter-spacing:24px}
+.kicker{font:700 12px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f7dda4}
+.hero h1{font:700 clamp(42px,7vw,76px)/1.05 Georgia,serif;margin:16px 0;text-shadow:0 3px 20px #071c2a}
+.hero p{font:16px/1.6 Arial,sans-serif;max-width:650px;margin:0 auto;color:#f1f8fb}
+.pill{display:inline-block;border:1px solid #ffffff88;border-radius:30px;padding:7px 15px;margin-top:22px;font:12px Arial,sans-serif;letter-spacing:1px}
+.layout{max-width:1180px;margin:0 auto;padding:34px 22px 90px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px}
+nav{position:sticky;top:18px;align-self:start;background:#fffdf9eF;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 12px 35px #17364a12}
+nav h3{font:700 12px Arial,sans-serif;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 0 12px}
+nav a{display:block;color:#31546b;text-decoration:none;font:14px/1.35 Arial,sans-serif;padding:9px 10px;border-radius:9px;margin:3px 0}
+nav a:hover,nav a.active{background:#e7f2f7;color:#10283d}
+.progress{height:6px;border-radius:8px;background:#e4edf1;overflow:hidden;margin:14px 0 6px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8bb9cb,#e6c77c);transition:width .3s}
+main{min-width:0}.intro{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:22px;box-shadow:0 8px 26px #17364a0b}
+section{scroll-margin-top:20px;background:#fffdfb;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px);margin:0 0 24px;box-shadow:0 12px 30px #17364a0b;position:relative;overflow:hidden}
+section:before{content:"✧";position:absolute;right:22px;top:15px;color:#d9e9ef;font-size:30px}
+h2{font:700 clamp(24px,3vw,32px)/1.2 Georgia,serif;color:var(--navy);margin:0 35px 20px 0}
+h3{font:700 20px/1.3 Georgia,serif;color:var(--blue);margin:25px 0 10px}
+h4{font:700 16px Arial,sans-serif;color:var(--blue);margin:18px 0 8px}
+p{margin:10px 0 15px}ul,ol{padding-left:24px}li{padding:4px 0}
+li.question{margin:7px 0 12px;padding:11px 13px 10px 18px;background:#f4f8fa;border-left:3px solid #a9c9d6;border-radius:0 10px 10px 0}
+.answer{display:block;width:100%;min-height:58px;margin:9px 0 3px;padding:10px 12px;border:1px solid #d8e5eb;border-radius:10px;background:#fff;font:14px/1.5 Arial,sans-serif;color:#203647;resize:vertical}
+.answer:focus{outline:2px solid #9fc5d5;border-color:transparent}
+.chunk{display:inline-block;background:#eaf3f7;border:1px solid #d6e7ee;border-radius:30px;padding:5px 11px;margin:3px;font:14px Arial,sans-serif;color:#254c63;cursor:pointer;transition:.2s}
+.chunk:hover,.chunk.selected{background:#244d68;color:#fff}
+.example{background:#f7f3e9;border-left:3px solid #e1c57e;padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0}
+blockquote{margin:12px 0;padding:17px 20px;background:#f1f6f8;border-left:4px solid #9bbdca;border-radius:0 12px 12px 0;font-style:italic}
+table{width:100%;border-collapse:collapse;margin:15px 0;font:14px Arial,sans-serif}td,th{border:1px solid var(--line);padding:11px;text-align:left}th{background:#eaf3f7;color:#244d68}
+button{cursor:pointer;border:0;border-radius:30px;padding:9px 15px;background:#244d68;color:white;font:13px Arial,sans-serif;margin:5px 5px 5px 0}button.secondary{background:#eaf2f6;color:#244d68}button:hover{filter:brightness(1.08)}
+.hint{display:none;padding:10px 13px;background:#fff7e5;border-radius:9px;margin:7px 0;color:#6b572b;font:14px Arial,sans-serif}.hint.show{display:block}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0}
+.cover-photo{height:150px;border-radius:14px;background:url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1200&q=80') center/cover;margin:15px 0}
+footer{text-align:center;color:#678091;font:13px Arial,sans-serif;padding:28px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}nav h3,.progress,.progress-label{grid-column:1/-1}nav a{font-size:12px}.hero{min-height:330px}}
+@media(max-width:480px){.layout{padding:18px 12px 55px}section{padding:20px 17px}nav{grid-template-columns:1fr 1fr}.garland{letter-spacing:2px;gap:10px}}
+@media print{nav,.garland,button,.answer{display:none!important}body{background:white}.layout{display:block}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="garland" aria-hidden="true">✦　●　✧　●　✦　●　✧　●　✦　●　✧　●　✦</div>
+<header class="hero">
+ <div><div class="kicker">Deutsch A2 · Wortschatz · Sprechen</div><h1>Winter mal anders <span>❄️</span></h1>
+ <p>Ist der Winter eine gemütliche Jahreszeit oder eine echte Herausforderung?</p><div class="pill">SPRICH · ENTDECKE · DISKUTIERE</div></div>
+</header>
+<div class="layout">
+<nav aria-label="Inhaltsverzeichnis"><h3>Dein Winter-Lernpfad</h3>
+<a href="#teil-1">01 · Einstieg</a><a href="#teil-2">02 · Winterrituale</a><a href="#teil-3">03 · Wortschatz aktivieren</a><a href="#teil-4">04 · Drei Meinungen</a><a href="#teil-5">05 · Redemittel</a><a href="#teil-6">06 · Diskussion</a><a href="#teil-7">07 · Wortschatz-Challenge</a><a href="#teil-8">08 · Abschluss</a>
+<div class="progress"><span id="progressbar"></span></div><div class="progress-label" style="font:12px Arial;color:#718896"><span id="done">0</span> Aufgaben bearbeitet</div>
+<div class="toolbar"><button class="secondary" id="save">Antworten speichern</button><button class="secondary" id="export">Antworten exportieren</button><button id="send">Antworten senden</button><button class="secondary" id="reset">Zurücksetzen</button><button class="secondary" onclick="window.print()">Drucken</button></div>
+<p id="status" class="progress-label" style="font:12px Arial;color:#718896;min-height:1.4em" aria-live="polite"></p>
+</nav>
+<main>
+<div class="intro"><strong>Willkommen!</strong> ❄️ Arbeite dich durch die acht Stationen. Beantworte die Fragen, lerne neue Wörter und sprich über den Winter. Du kannst deine Antworten direkt auf der Seite notieren.</div>
+<div class="cover-photo" role="img" aria-label="Winterliche Landschaft"></div>
+<div id="content">
+<h2>1. Einstieg: Wie ist der Winter für dich?</h2>
+<p>Sprich über den Winter. Du kannst die Satzanfänge benutzen.</p>
+<ol>
+<li>Was machst du gern im Winter?</li>
+<li>Was trinkst du gern, wenn es draußen kalt ist?</li>
+<li>Bleibst du im Winter lieber zu Hause oder gehst du gern nach draußen?</li>
+<li>Was gefällt dir am Winter?</li>
+<li>Was gefällt dir nicht?</li>
+<li>Was machst du, wenn es draußen regnet oder schneit?</li>
+<li>Mit wem verbringst du gern einen Winterabend?</li>
+<li>Was ist für dich ein schöner Wintertag?</li>
+</ol>
+<div class="example"><strong>Du kannst sagen:</strong> Im Winter … · Ich mag …, weil … · Ich finde … schön / nicht so schön. · Am liebsten …</div>
+
+<h2>2. Wortschatz: Ein gemütlicher Winter</h2>
+<p>Lerne die Ausdrücke als kleine Sätze. Klicke auf einen Ausdruck, wenn du ihn schon kennst.</p>
+<h3>Zu Hause bleiben</h3>
+<ul>
+<li>eine Kerze anzünden</li>
+<li>eine warme Decke nehmen</li>
+<li>Tee oder Kakao trinken</li>
+<li>ein Buch lesen</li>
+<li>einen Film schauen</li>
+<li>es sich zu Hause gemütlich machen</li>
+</ul>
+<div class="example"><strong>Beispiel:</strong> Wenn es draußen kalt ist, mache ich mir einen Tee und lese ein Buch.</div>
+<h3>Eine Pause machen</h3>
+<ul>
+<li>eine Pause machen</li>
+<li>sich auf das Sofa setzen</li>
+<li>sich ein bisschen ausruhen</li>
+<li>Musik hören</li>
+<li>mit Freunden telefonieren</li>
+<li>neue Energie bekommen</li>
+</ul>
+<div class="example"><strong>Beispiel:</strong> Nach einem langen Tag setze ich mich aufs Sofa und höre Musik.</div>
+<h3>Nach draußen gehen</h3>
+<ul>
+<li>einen Spaziergang machen</li>
+<li>warme Kleidung anziehen</li>
+<li>frische Luft genießen</li>
+<li>Freunde treffen</li>
+<li>im Schnee spielen</li>
+<li>sich auf ein warmes Zuhause freuen</li>
+</ul>
+<div class="example"><strong>Beispiel:</strong> Auch wenn es kalt ist, mache ich gern einen Spaziergang.</div>
+<h3>Wenn der Winter schwierig ist</h3>
+<ul>
+<li>frieren</li>
+<li>früh dunkel werden</li>
+<li>wenig Sonne haben</li>
+<li>zu Hause bleiben wollen</li>
+<li>den Frühling vermissen</li>
+<li>schlechte Laune haben</li>
+</ul>
+<div class="example"><strong>Beispiel:</strong> Im Winter wird es früh dunkel. Manchmal habe ich dann schlechte Laune.</div>
+
+<h2>3. Wortschatz aktivieren</h2>
+<p>Antworte mit ganzen Sätzen. Benutze möglichst einen Ausdruck aus Teil 2.</p>
+<ol>
+<li>Was machst du gern, wenn du nach Hause kommst?</li>
+<li>Was hilft dir, wenn du müde bist?</li>
+<li>Wann trinkst du gern Tee oder Kakao?</li>
+<li>Gehst du auch bei Kälte spazieren? Warum?</li>
+<li>Was machst du, wenn du schlechte Laune hast?</li>
+<li>Welche Musik hörst du gern zu Hause?</li>
+<li>Was machst du lieber: einen Film schauen oder ein Buch lesen?</li>
+<li>Beschreibe deinen perfekten Winterabend. Benutze mindestens drei Ausdrücke aus Teil 2.</li>
+</ol>
+
+<h2>4. Drei Personen – drei Meinungen</h2>
+<p>Lies die kurzen Texte. Sag zuerst: Was mag die Person? Was mag sie nicht? Danach sag deine Meinung.</p>
+<h3>Aussage 1: Ich liebe gemütliche Abende</h3>
+<blockquote><strong>Anna, 24:</strong> „Im Winter bin ich gern zu Hause. Ich mache mir einen Tee, nehme eine warme Decke und schaue einen Film. Das ist für mich sehr gemütlich. Im Sommer bin ich oft unterwegs. Im Winter kann ich mich gut ausruhen.“</blockquote>
+<h4>A. Verstehe den Text</h4>
+<ul><li>Anna ist im Winter gern …</li><li>Sie trinkt gern …</li><li>Für sie ist ein Winterabend …</li></ul>
+<h4>B. Deine Meinung</h4>
+<ol><li>Verbringst du gern Zeit zu Hause?</li><li>Was machst du an einem gemütlichen Abend?</li><li>Ist es schön, manchmal nichts zu machen?</li></ol>
+<h3>Aussage 2: Ich mag den Winter nicht</h3>
+<blockquote><strong>Max, 27:</strong> „Der Winter ist nicht meine Lieblingsjahreszeit. Es ist kalt und oft dunkel. Ich gehe nicht gern bei Regen nach draußen. Im Winter bleibe ich oft zu Hause. Ich freue mich auf den Frühling und auf mehr Sonne.“</blockquote>
+<h4>A. Verstehe den Text</h4>
+<ul><li>Max mag den Winter …</li><li>Er geht nicht gern nach draußen, wenn …</li><li>Er freut sich auf …</li></ul>
+<h4>B. Deine Meinung</h4>
+<ol><li>Magst du kaltes Wetter?</li><li>Was machst du, wenn es regnet?</li><li>Welche Jahreszeit magst du am liebsten?</li></ol>
+<h3>Aussage 3: Ich finde auch schöne Seiten</h3>
+<blockquote><strong>Mira, 22:</strong> „Früher mochte ich den Winter nicht. Jetzt versuche ich, schöne Dinge zu finden. Ich gehe spazieren, treffe Freunde und koche etwas Leckeres. Natürlich ist es nicht jeden Tag schön. Aber ich kann auch im Winter Spaß haben.“</blockquote>
+<h4>A. Verstehe den Text</h4>
+<ul><li>Früher mochte Mira …</li><li>Jetzt macht sie gern …</li><li>Sie findet, dass …</li></ul>
+<h4>B. Deine Meinung</h4>
+<ol><li>Kann man im Winter Spaß haben?</li><li>Was machst du gern mit Freunden?</li><li>Welche Aussage findest du am besten? Warum?</li></ol>
+
+<h2>5. Redemittel: Meine Meinung sagen</h2>
+<p>Mit diesen Sätzen kannst du einfacher und klarer sprechen.</p>
+<table>
+<tr><th>Was möchtest du sagen?</th><th>So kannst du es sagen</th></tr>
+<tr><td>Eine Meinung sagen</td><td>Ich finde, dass …<br>Ich denke, dass …</td></tr>
+<tr><td>Zustimmen</td><td>Ja, das stimmt.<br>Das finde ich auch.</td></tr>
+<tr><td>Nicht zustimmen</td><td>Das sehe ich anders.<br>Ich finde das nicht, weil …</td></tr>
+<tr><td>Einen Grund nennen</td><td>…, weil …<br>Ein Grund ist: …</td></tr>
+<tr><td>Ein Beispiel geben</td><td>Zum Beispiel …<br>Bei mir ist das so: …</td></tr>
+<tr><td>Vergleichen</td><td>Im Sommer …, aber im Winter …<br>Einerseits …, andererseits …</td></tr>
+</table>
+<h4>Mini-Training</h4>
+<p>Mach die Sätze etwas länger. Benutze einen Satzanfang aus der Tabelle.</p>
+<ol>
+<li>Ich mag den Winter.</li>
+<li>Im Winter bin ich oft müde.</li>
+<li>Bei Regen bleibe ich zu Hause.</li>
+<li>Im Winter kann man viel machen.</li>
+<li>Der Sommer ist besser.</li>
+</ol>
+
+<h2>6. Diskussion: Was denkst du?</h2>
+<p>Wähle eine Frage und sprich 3–4 Sätze. Du kannst die Hilfe benutzen.</p>
+<h3>1. Zu Hause oder draußen?</h3>
+<p>Ist es im Winter schöner, zu Hause zu bleiben oder nach draußen zu gehen?</p>
+<div class="example"><strong>Hilfe:</strong> Ich bleibe gern zu Hause, weil … · Ich gehe gern raus, denn …</div>
+<h3>2. Was macht gute Laune?</h3>
+<p>Was kann man machen, wenn man im Winter schlechte Laune hat?</p>
+<div class="example"><strong>Hilfe:</strong> Mir hilft … · Ich höre … · Ich treffe …</div>
+<h3>3. Kleine Rituale</h3>
+<p>Hast du eine kleine Gewohnheit, die dir Freude macht?</p>
+<div class="example"><strong>Hilfe:</strong> Jeden Abend … · Am Wochenende … · Das gefällt mir, weil …</div>
+<h3>4. Muss man immer aktiv sein?</h3>
+<p>Ist es okay, am Wochenende einfach zu Hause zu bleiben?</p>
+<div class="example"><strong>Hilfe:</strong> Ich finde, das ist okay, denn … · Manchmal möchte ich …</div>
+<h3>5. Allein oder mit Freunden?</h3>
+<p>Verbringst du Winterabende lieber allein oder mit anderen Menschen?</p>
+<div class="example"><strong>Hilfe:</strong> Am liebsten … · Es ist schön, wenn …</div>
+<h3>6. Kann man den Winter mögen lernen?</h3>
+<p>Kann man eine Jahreszeit später besser finden als früher?</p>
+<div class="example"><strong>Hilfe:</strong> Ja, denn … · Vielleicht, wenn … · Früher …, aber jetzt …</div>
+
+<h2>7. Wortschatz-Challenge: Erkläre das Wort</h2>
+<p>Erkläre den Ausdruck mit einfachen Worten. Die andere Person soll ihn erraten.</p>
+<ol>
+<li>die Decke<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">Sie ist warm und liegt oft auf dem Sofa oder Bett.</div></li>
+<li>gemütlich<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">So fühlt man sich an einem schönen, ruhigen Ort.</div></li>
+<li>frieren<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">So fühlt man sich, wenn es sehr kalt ist.</div></li>
+<li>die frische Luft<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">Man atmet sie draußen, zum Beispiel im Park.</div></li>
+<li>sich ausruhen<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">Man macht eine Pause und bekommt neue Energie.</div></li>
+<li>schlechte Laune haben<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">Man ist nicht fröhlich und vielleicht ein bisschen traurig oder genervt.</div></li>
+<li>der Spaziergang<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">Man geht langsam zu Fuß nach draußen.</div></li>
+<li>sich auf etwas freuen<br><button class="secondary hint-button">Hinweis zeigen</button><div class="hint">Man ist glücklich, weil etwas Schönes bald passiert.</div></li>
+</ol>
+
+<h2>8. Abschluss: Mein perfekter Wintertag</h2>
+<p>Erzähle 1 Minute lang von deinem perfekten Wintertag. Du kannst die Fragen als Hilfe benutzen.</p>
+<ol>
+<li>Wann stehst du auf?</li>
+<li>Was isst und trinkst du?</li>
+<li>Gehst du nach draußen? Was machst du dort?</li>
+<li>Mit wem verbringst du den Tag?</li>
+<li>Was machst du am Abend?</li>
+<li>Warum ist dieser Tag schön für dich?</li>
+</ol>
+<div class="example"><strong>Deine kleine Herausforderung:</strong> Benutze mindestens <strong>4 Ausdrücke aus Teil 2</strong>, <strong>2 Redemittel aus Teil 5</strong> und einmal <strong>weil</strong>.</div>
+</div>
+</main></div>
+<footer>❄️ Winter mal anders · Deutsch A2 · Viel Freude beim Lernen! ❄️</footer>
+<script>
+const STORAGE_KEY='winter-mal-anders-a2';
+const PAGE_NAME='Winter mal anders · Deutsch A2';
+const content=document.getElementById('content');
+const statusEl=document.getElementById('status');
+let sectionCount=0;
+[...content.children].forEach(el=>{if(el.tagName==='H2'){sectionCount++;el.id='teil-'+sectionCount;}});
+const usedLabels={};
+function answerLabel(li){
+ let section='Aufgabe';
+ let node=li;
+ while(node&&node!==content){
+  let prev=node.previousElementSibling;
+  while(prev){if(prev.tagName==='H2'){section=prev.textContent.trim();break}prev=prev.previousElementSibling}
+  if(section!=='Aufgabe')break;
+  node=node.parentElement;
+ }
+ const question=(li.childNodes[0].textContent||li.textContent).trim().replace(/\s+/g,' ').slice(0,70);
+ let label=(section+' — '+question).slice(0,100);
+ if(usedLabels[label]){usedLabels[label]++;label=(label+' '+usedLabels[label]).slice(0,100)}
+ else usedLabels[label]=1;
+ return label;
+}
+content.querySelectorAll('li').forEach(li=>{
+  const text=li.textContent.trim();
+  if(text.length>15 && !li.querySelector('button') && !li.querySelector('textarea') && !li.querySelector('ul')){
+    const area=document.createElement('textarea');area.className='answer';area.rows=2;
+    area.placeholder='Deine Antwort / deine Notizen …';
+    area.dataset.answer=answerLabel(li);
+    area.setAttribute('aria-label','Antwort zu: '+text.slice(0,80));
+    area.addEventListener('input',updateProgress);li.appendChild(area);
+  }
+});
+function untilNextSection(start){
+ const nodes=[];
+ let el=start&&start.nextElementSibling;
+ while(el&&el.tagName!=='H2'){nodes.push(el);el=el.nextElementSibling}
+ return nodes;
+}
+untilNextSection(document.getElementById('teil-6')).forEach(el=>{
+  if(el.tagName!=='H3')return;
+  const area=document.createElement('textarea');
+  area.className='answer';area.rows=3;
+  area.placeholder='Deine Antwort / deine Notizen …';
+  area.dataset.answer=('6. Diskussion — '+el.textContent.trim()).slice(0,100);
+  area.setAttribute('aria-label','Antwort zu: '+el.textContent.trim());
+  area.addEventListener('input',updateProgress);
+  const anchor=el.nextElementSibling&&el.nextElementSibling.nextElementSibling&&el.nextElementSibling.nextElementSibling.classList.contains('example')?el.nextElementSibling.nextElementSibling:el;
+  anchor.insertAdjacentElement('afterend',area);
+});
+untilNextSection(document.getElementById('teil-7')).forEach(block=>block.querySelectorAll('li').forEach(li=>{
+  const word=(li.childNodes[0].textContent||'').trim();
+  const area=document.createElement('textarea');
+  area.className='answer';area.rows=2;
+  area.placeholder='Deine Erklärung …';
+  area.dataset.answer=('7. Wortschatz-Challenge — '+word).slice(0,100);
+  area.setAttribute('aria-label','Erklärung zu: '+word);
+  area.addEventListener('input',updateProgress);
+  li.appendChild(area);
+}));
+const knownItems=[...content.querySelectorAll('li:not(:has(textarea))')];
+knownItems.forEach(li=>{
+  li.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')li.classList.toggle('selected');});
+});
+content.querySelectorAll('.hint-button').forEach(btn=>{
+  btn.addEventListener('click',()=>{const hint=btn.nextElementSibling;hint.classList.toggle('show');btn.textContent=hint.classList.contains('show')?'Hinweis verbergen':'Hinweis zeigen';});
+});
+function updateProgress(){
+ const areas=[...content.querySelectorAll('textarea')],filled=areas.filter(x=>x.value.trim()).length;
+ document.getElementById('done').textContent=filled;
+ document.getElementById('progressbar').style.width=(areas.length?filled/areas.length*100:0)+'%';
+}
+function collect(){
+ const answers={};
+ content.querySelectorAll('[data-answer]').forEach(el=>{answers[el.dataset.answer]=el.value});
+ const completed=knownItems.filter(li=>li.classList.contains('selected')).map(li=>li.textContent.trim().slice(0,80));
+ return {answers,completed};
+}
+function restore(data){
+ if(!data)return;
+ content.querySelectorAll('[data-answer]').forEach(el=>{if(data.answers&&data.answers[el.dataset.answer]!==undefined)el.value=data.answers[el.dataset.answer]});
+ knownItems.forEach(li=>{li.classList.toggle('selected',(data.completed||[]).includes(li.textContent.trim().slice(0,80)))});
+ updateProgress();
+}
+function setStatus(message){statusEl.textContent=message}
+document.getElementById('save').addEventListener('click',()=>{
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(collect()));setStatus('Deine Antworten wurden in diesem Browser gespeichert.')}
+ catch(e){setStatus('Speichern ist in diesem Browser nicht verfügbar. Nutze bitte „Antworten exportieren“.')}
+});
+document.getElementById('export').addEventListener('click',()=>{
+ const data=collect();
+ let out=PAGE_NAME+'\n\n';
+ if(data.completed.length)out+='BEKANNTE AUSDRÜCKE: '+data.completed.join(', ')+'\n\n';
+ for(const [label,value] of Object.entries(data.answers))out+=label+'\n'+(value||'—')+'\n\n';
+ const blob=new Blob([out],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='Winter_mal_anders_A2_Antworten.txt';a.click();
+ URL.revokeObjectURL(url);
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ content.querySelectorAll('textarea').forEach(x=>x.value='');
+ content.querySelectorAll('.hint.show').forEach(x=>x.classList.remove('show'));
+ content.querySelectorAll('.hint-button').forEach(x=>x.textContent='Hinweis zeigen');
+ knownItems.forEach(li=>li.classList.remove('selected'));
+ try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+ updateProgress();
+ setStatus('Die Antworten auf dieser Seite wurden zurückgesetzt.');
+});
+document.getElementById('send').addEventListener('click',async()=>{
+ const button=document.getElementById('send');
+ button.disabled=true;
+ setStatus('Antworten werden gesendet …');
+ try{
+  const response=await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE_NAME,...collect()})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||'Senden fehlgeschlagen.');
+  setStatus('Deine Antworten wurden gesendet.');
+ }catch(error){setStatus(error.message||'Senden nicht möglich. Bitte später erneut versuchen.')}
+ finally{button.disabled=false}
+});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{
+ document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+}));
+try{restore(JSON.parse(localStorage.getItem(STORAGE_KEY)))}catch(e){}
+updateProgress();
+</script>
+</body></html>

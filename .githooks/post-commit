@@ -1,0 +1,24 @@
+#!/bin/sh
+
+branch=$(git symbolic-ref --quiet --short HEAD) || {
+  printf '%s\n' '[auto-push] Detached HEAD; push skipped.' >&2
+  exit 0
+}
+
+if ! git remote get-url origin >/dev/null 2>&1; then
+  printf '%s\n' '[auto-push] Remote "origin" is missing; commit remains local.' >&2
+  exit 0
+fi
+
+if git rev-parse --abbrev-ref --symbolic-full-name '@{u}' >/dev/null 2>&1; then
+  git push origin "$branch"
+else
+  git push --set-upstream origin "$branch"
+fi
+push_status=$?
+
+if [ "$push_status" -ne 0 ]; then
+  printf '%s\n' '[auto-push] Push failed; the commit is still saved locally. Fix GitHub authentication and run: git push origin' "$branch" >&2
+fi
+
+exit "$push_status"

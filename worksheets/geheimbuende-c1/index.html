@@ -99,11 +99,11 @@ footer{padding:35px;text-align:center;color:var(--muted);font-size:.8rem}
 </nav>
 <main>
 <div class="card" aria-live="polite">
- <div class="progress-info"><span>Dein Lernfortschritt</span><span id="progressText">0 von 6 Abschnitten</span></div>
- <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+ <div class="progress-info"><span>Dein Lernfortschritt</span><span class="progressText">0 von 6 Abschnitten</span></div>
+ <div class="progress-wrap"><div class="progress-bar progressBar"></div></div>
  <p class="hint">Markiere einen Abschnitt als erledigt, sobald du alle Aufgaben bearbeitet hast.</p>
- <div class="btnrow"><button class="btn" id="saveBtn">Antworten speichern</button><button class="btn" id="exportBtn">Antworten exportieren</button><button class="btn primary" id="telegramBtn">Antworten senden</button><button class="btn" onclick="window.print()">Dossier drucken</button></div>
- <p class="hint" id="saveStatus" aria-live="polite"></p><p class="hint" id="telegramStatus" aria-live="polite"></p>
+ <div class="btnrow"><button class="btn saveBtn">Antworten speichern</button><button class="btn exportBtn">Antworten exportieren</button><button class="btn primary telegramBtn">Antworten senden</button><button class="btn" onclick="window.print()">Dossier drucken</button></div>
+ <p class="hint saveStatus" aria-live="polite"></p><p class="hint telegramStatus" aria-live="polite"></p>
 </div>
 
 <section id="einstieg">
@@ -246,6 +246,13 @@ footer{padding:35px;text-align:center;color:var(--muted);font-size:.8rem}
   <textarea data-answer="Abschlussreflexion" placeholder="Formuliere deine eigene Schlussfolgerung …" style="min-height:150px"></textarea>
  </div>
  <div class="card"><label><input type="checkbox" class="done" data-section="fall"> Abschnitt 06 erledigt</label></div>
+<div class="card submit-panel" aria-live="polite">
+ <div class="progress-info"><span>Dein Lernfortschritt</span><span class="progressText">0 von 6 Abschnitten</span></div>
+ <div class="progress-wrap"><div class="progress-bar progressBar"></div></div>
+ <p class="hint">Markiere einen Abschnitt als erledigt, sobald du alle Aufgaben bearbeitet hast.</p>
+ <div class="btnrow"><button class="btn saveBtn">Antworten speichern</button><button class="btn exportBtn">Antworten exportieren</button><button class="btn primary telegramBtn">Antworten senden</button><button class="btn" onclick="window.print()">Dossier drucken</button></div>
+ <p class="hint saveStatus" aria-live="polite"></p><p class="hint telegramStatus" aria-live="polite"></p>
+</div>
 </section>
 </main>
 <footer>GEHEIMBÜNDE · DOSSIER C1 <br>Neugierig bleiben. Behauptungen prüfen. Differenziert denken.</footer>
@@ -255,8 +262,8 @@ words.forEach(w=>w.addEventListener('click',()=>w.classList.toggle('revealed')))
 const checks=[...document.querySelectorAll('.done')];
 function updateProgress(){
  const n=checks.filter(c=>c.checked).length;
- document.getElementById('progressText').textContent=`${n} von 6 Abschnitten`;
- document.getElementById('progressBar').style.width=(n/6*100)+'%';
+ document.querySelectorAll('.progressText').forEach(el=>el.textContent=`${n} von 6 Abschnitten`);
+ document.querySelectorAll('.progressBar').forEach(el=>el.style.width=(n/6*100)+'%');
 }
 checks.forEach(c=>c.addEventListener('change',updateProgress));
 const choices=[...document.querySelectorAll('.discussion-choice')];
@@ -278,29 +285,32 @@ function restore(data){
  choices.forEach((c,i)=>c.checked=(data.selectedDiscussion||[]).includes(i+1));
  updateProgress();updateChoices();
 }
-document.getElementById('saveBtn').addEventListener('click',()=>{
- try{localStorage.setItem('geheimbuende-c1',JSON.stringify(collect()));document.getElementById('saveStatus').textContent='Deine Antworten wurden in diesem Browser gespeichert.'}
- catch(e){document.getElementById('saveStatus').textContent='Speichern ist in diesem Browser nicht verfügbar. Nutze bitte „Antworten exportieren“. '}
-});
-document.getElementById('exportBtn').addEventListener('click',()=>{
+document.querySelectorAll('.saveBtn').forEach(button=>button.addEventListener('click',()=>{
+ let message;
+ try{localStorage.setItem('geheimbuende-c1',JSON.stringify(collect()));message='Deine Antworten wurden in diesem Browser gespeichert.'}
+ catch(e){message='Speichern ist in diesem Browser nicht verfügbar. Nutze bitte „Antworten exportieren“. '}
+ document.querySelectorAll('.saveStatus').forEach(status=>status.textContent=message);
+}));
+document.querySelectorAll('.exportBtn').forEach(button=>button.addEventListener('click',()=>{
  const d=collect();let out='GEHEIMBÜNDE — DOSSIER C1\n\n';
  out+='ERLEDIGTE ABSCHNITTE: '+d.completed.join(', ')+'\n';
  out+='AUSGEWÄHLTE DISKUSSIONSFRAGEN: '+d.selectedDiscussion.join(', ')+'\n\n';
  for(const [k,v] of Object.entries(d.answers))out+=k+'\n'+(v||'—')+'\n\n';
  const blob=new Blob([out],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);
  const a=document.createElement('a');a.href=url;a.download='Geheimbuende_C1_Antworten.txt';a.click();URL.revokeObjectURL(url);
-});
+}));
 try{restore(JSON.parse(localStorage.getItem('geheimbuende-c1')))}catch(e){}
-document.getElementById('telegramBtn').addEventListener('click',async()=>{
- const status=document.getElementById('telegramStatus');const button=document.getElementById('telegramBtn');
- button.disabled=true;status.textContent='Antworten werden gesendet …';
+const telegramButtons=[...document.querySelectorAll('.telegramBtn')];
+telegramButtons.forEach(button=>button.addEventListener('click',async()=>{
+ telegramButtons.forEach(item=>item.disabled=true);
+ document.querySelectorAll('.telegramStatus').forEach(status=>status.textContent='Antworten werden gesendet …');
  try{
   const response=await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Geheimbünde · Dossier C1',...collect()})});
   const result=await response.json();if(!response.ok)throw new Error(result.error||'Senden fehlgeschlagen.');
-  status.textContent='Deine Antworten wurden gesendet.';
- }catch(error){status.textContent=error.message||'Senden nicht möglich. Bitte später erneut versuchen.'}
- finally{button.disabled=false}
-});
+  document.querySelectorAll('.telegramStatus').forEach(status=>status.textContent='Deine Antworten wurden gesendet.');
+ }catch(error){document.querySelectorAll('.telegramStatus').forEach(status=>status.textContent=error.message||'Senden nicht möglich. Bitte später erneut versuchen.')}
+ finally{telegramButtons.forEach(item=>item.disabled=false)}
+}));
 const sections=[...document.querySelectorAll('main section')];
 const navLinks=[...document.querySelectorAll('nav a')];
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{

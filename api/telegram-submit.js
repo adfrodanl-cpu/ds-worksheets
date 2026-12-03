@@ -1,5 +1,6 @@
 const MAX_TOTAL_CHARS = 28000;
 const MESSAGE_CHUNK_SIZE = 3600;
+const MAX_ANSWER_FIELDS = 300;
 
 function plainText(value, maxLength = 2000) {
   if (typeof value !== 'string') return '';
@@ -44,7 +45,7 @@ module.exports = async function handler(req, res) {
   if (selected.length) message += `Обрані питання: ${selected.map(x => plainText(String(x), 20)).join(', ')}\n`;
   message += '\n';
 
-  for (const [label, value] of Object.entries(answers).slice(0, 100)) {
+  for (const [label, value] of Object.entries(answers).slice(0, MAX_ANSWER_FIELDS)) {
     const answer = plainText(value, 2000);
     if (answer) message += `${plainText(label, 100)}\n${answer}\n\n`;
   }

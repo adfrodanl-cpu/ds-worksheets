@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f1ec">
+<title>Vorbereitung auf die Schularbeit · Erlebniserzählung</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+ --ivory:#f6f2ed;--paper:#fffdfa;--ink:#302c35;--muted:#77717b;
+ --lav:#eee9f6;--lav2:#ddd3ec;--violet:#76638f;--violet-dark:#55466c;
+ --peach:#f8e9df;--line:#e9e2dc;--sage:#e9eee8;--shadow:0 12px 34px rgba(69,55,78,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.65}
+button,input,textarea{font:inherit}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(246,242,237,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topinner{max-width:1160px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--violet-dark);font-weight:700}
+.top-actions{display:flex;gap:9px;align-items:center}
+.btn{border:1px solid var(--lav2);background:#fffdfa;color:var(--violet-dark);padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.83rem;transition:.2s}
+.btn:hover{background:var(--lav);transform:translateY(-1px)}
+.btn.primary{background:var(--violet);border-color:var(--violet);color:white}
+.btn.primary:hover{background:var(--violet-dark)}
+.shell{max-width:1160px;margin:0 auto;padding:42px 24px 90px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:34px}
+.sidebar{position:sticky;top:82px;align-self:start;background:rgba(255,253,250,.75);border:1px solid var(--line);border-radius:18px;padding:19px 15px}
+.side-title{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px 8px}
+.nav a{display:flex;gap:10px;text-decoration:none;color:#625c67;padding:9px 10px;border-radius:10px;font-size:.82rem;margin:2px 0}
+.nav a:hover,.nav a.active{background:var(--lav);color:var(--violet-dark)}
+.navnum{font-variant-numeric:tabular-nums;color:#9b8bab}
+main{min-width:0}
+.hero{padding:36px 42px 40px;border-radius:24px;background:linear-gradient(120deg,#fffdfa 0%,#f2edf7 72%,#f9eee8 100%);border:1px solid #e8e0e9;box-shadow:var(--shadow);margin-bottom:28px;position:relative;overflow:hidden}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:.7rem;color:var(--violet);font-weight:700}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.18}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);margin:15px 0 12px;max-width:720px}
+.hero p{color:#68616e;max-width:620px;margin:0;font-size:1.02rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.pill{background:rgba(255,255,255,.72);border:1px solid #e7dfea;border-radius:99px;padding:7px 12px;font-size:.75rem;color:#655a70}
+.hero-mark{position:absolute;right:36px;bottom:-35px;font-family:'Playfair Display',serif;font-size:11rem;color:rgba(118,99,143,.07);pointer-events:none}
+.section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:30px 34px;margin:0 0 22px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.section-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+.number{flex:0 0 38px;height:38px;border-radius:13px;background:var(--lav);color:var(--violet-dark);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+h2{font-size:1.75rem;margin:2px 0 5px}
+h3{font-size:1.22rem;margin:22px 0 10px}
+.sub{color:var(--muted);font-size:.87rem;margin:0}
+p{margin:10px 0}
+.question{padding:17px 18px;border:1px solid var(--line);border-radius:14px;margin:12px 0;background:#fff}
+.qtitle{font-weight:700;margin:0 0 11px}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:#faf8f6;cursor:pointer;font-size:.91rem}
+.option:hover{background:var(--lav)}
+.option input{accent-color:var(--violet);margin-top:5px}
+.feedback{font-size:.82rem;font-weight:600;margin-top:8px;min-height:1.2em}
+.good{color:#52745a}.bad{color:#a45d52}
+.callout{padding:17px 19px;border-radius:14px;background:var(--lav);border:1px solid #e4dced;margin:15px 0}
+.callout.peach{background:var(--peach);border-color:#f0ded2}
+.callout.sage{background:var(--sage);border-color:#dce5da}
+.callout strong{color:var(--violet-dark)}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+.step{padding:17px;border-radius:14px;background:#faf8f6;border:1px solid var(--line)}
+.step .tag{font-size:.67rem;text-transform:uppercase;letter-spacing:.14em;color:var(--violet);font-weight:700}
+.step h3{margin:6px 0;font-size:1.18rem}
+.example{font-size:.87rem;color:#5f5964;margin-top:9px}
+textarea,.answer-input{width:100%;border:1px solid #ded6df;border-radius:11px;padding:12px 13px;background:#fffefa;color:var(--ink);outline:none;transition:.2s}
+textarea:focus,.answer-input:focus{border-color:#a895bd;box-shadow:0 0 0 3px rgba(118,99,143,.11)}
+textarea{min-height:84px;resize:vertical}
+.small-label{font-size:.78rem;color:var(--muted);font-weight:600;display:block;margin:13px 0 6px}
+.sort-list{display:grid;gap:9px}
+.sort-row{display:grid;grid-template-columns:1fr minmax(145px,190px);gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px}
+.sort-row select{border:1px solid #ded6df;border-radius:9px;padding:9px;background:#fffefa;color:var(--ink)}
+.inline-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+details{border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:14px;background:#fcfaf8}
+summary{cursor:pointer;font-weight:700;color:var(--violet-dark);font-size:.88rem}
+details p{font-size:.9rem}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.word{background:#f3eff7;border:1px solid #e5dcec;border-radius:99px;padding:6px 11px;font-size:.82rem;color:#5c4d70}
+.writing-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.counter{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+#story{min-height:300px;line-height:1.8;font-size:.96rem}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.checklist label{display:flex;gap:9px;align-items:flex-start;padding:10px 12px;background:#faf8f6;border-radius:10px;font-size:.86rem}
+.checklist input{accent-color:var(--violet);margin-top:5px}
+.progress{height:7px;background:#eee9e5;border-radius:99px;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;width:0;background:var(--violet);transition:width .2s}
+.footer{text-align:center;color:#928a94;font-size:.75rem;padding:22px}
+.btn:disabled{opacity:.65;cursor:wait}.thankyou-overlay[hidden]{display:none!important}.thankyou-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(48,44,53,.48);backdrop-filter:blur(7px);overflow:hidden}.fireworks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.thankyou-card{position:relative;z-index:2;width:min(460px,100%);padding:36px 28px;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 75px rgba(40,28,52,.22);animation:thanksIn .4s cubic-bezier(.2,.8,.2,1) both}.thankyou-card h2{margin:7px 0 10px;color:var(--violet-dark);font:600 clamp(2.1rem,8vw,3.3rem)/1.1 'Playfair Display',Georgia,serif;letter-spacing:.035em}.thankyou-card p:not(.eyebrow){color:var(--muted);margin:0 0 22px}.thankyou-icon{font:3rem Georgia,serif;color:var(--violet);text-shadow:0 0 15px #ddc8e7;animation:iconGlow 1s ease-in-out infinite alternate}.confetti-piece{position:absolute;z-index:1;top:-18px;left:var(--x);width:9px;height:14px;border-radius:2px;background:var(--color);opacity:.95;animation:confettiFall var(--duration) cubic-bezier(.25,.65,.5,1) var(--delay) forwards;pointer-events:none}@keyframes thanksIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes iconGlow{to{transform:rotate(18deg) scale(1.13);text-shadow:0 0 25px #d9b4ee}}@keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:.9}}
+@media(max-width:850px){.shell{grid-template-columns:1fr;padding:24px 16px 60px}.sidebar{position:relative;top:auto;overflow:auto}.nav{display:flex;gap:3px;min-width:max-content}.nav a{white-space:nowrap}.side-title{display:none}.hero{padding:30px 25px}.section{padding:24px 22px}}
+@media(max-width:560px){.topinner{padding:10px 14px}.brand{font-size:.61rem}.top-actions{flex-wrap:wrap}.top-actions .btn{padding:8px 10px;font-size:.72rem}.shell{padding:17px 12px 45px}.hero{padding:25px 21px}.hero-mark{font-size:7rem;right:10px}.section{padding:21px 17px}.steps,.checklist{grid-template-columns:1fr}.sort-row{grid-template-columns:1fr}.section-head{gap:11px}h2{font-size:1.48rem}}
+@media(prefers-reduced-motion:reduce){.thankyou-card,.thankyou-icon,.confetti-piece{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media print{
+ @page{size:A4;margin:15mm}
+ body{background:white;font-size:10pt;color:#222}
+ .topbar,.sidebar,.top-actions,.inline-actions,.btn{display:none!important}
+ .shell{display:block;max-width:none;padding:0}
+ .hero,.section{box-shadow:none;break-inside:avoid;border:1px solid #ddd;margin-bottom:12px}
+ .hero{background:#f7f4f8!important;padding:20px}
+ .section{padding:18px}
+ h1{font-size:28pt}h2{font-size:18pt}
+ textarea{border:1px solid #bbb;min-height:55px}
+ #story{min-height:250px}
+ details{display:block}
+ details>*{display:block}
+ .progress{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="topinner">
+  <div class="brand">Deutsch · Schreibtraining</div>
+  <div class="top-actions">
+   <button class="btn" onclick="window.print()">Drucken / PDF</button>
+   <button class="btn" onclick="saveWorkbook()">Eingaben speichern</button>
+   <button class="btn" onclick="document.getElementById('generalprobe').scrollIntoView()">Zur Generalprobe ↓</button>
+   <button class="btn primary" onclick="sendWorkbook()">Antworten senden</button>
+   <span id="sendStatus" class="counter" role="status" aria-live="polite"></span>
+  </div>
+ </div>
+</header>
+<div class="shell">
+ <aside class="sidebar">
+  <p class="side-title">In diesem Workbook</p>
+  <nav class="nav">
+   <a href="#start"><span class="navnum">00</span> Überblick</a>
+   <a href="#verstehen"><span class="navnum">01</span> Anforderungen</a>
+   <a href="#spannungsbogen"><span class="navnum">02</span> Spannungsbogen</a>
+   <a href="#hoehepunkt"><span class="navnum">03</span> Höhepunkt</a>
+   <a href="#praeteritum"><span class="navnum">04</span> Präteritum</a>
+   <a href="#rede"><span class="navnum">05</span> Direkte Rede</a>
+   <a href="#reizwoerter"><span class="navnum">06</span> Reizwörter planen</a>
+   <a href="#generalprobe"><span class="navnum">07</span> Generalprobe</a>
+  </nav>
+ </aside>
+ <main>
+  <section class="hero" id="start">
+   <div class="eyebrow">Schreibkompetenz · Schritt für Schritt</div>
+   <h1>Vorbereitung auf die Schularbeit</h1>
+   <p>Erlebniserzählung mit Reizwörtern — entdecke den Aufbau, übe Spannung und Sprache und schreibe am Ende deine eigene Geschichte.</p>
+   <div class="hero-meta"><span class="pill">Präteritum</span><span class="pill">Spannungsbogen</span><span class="pill">Direkte Rede</span><span class="pill">200–250 Wörter</span></div>
+   <div class="hero-mark">✳</div>
+  </section>
+
+  <section class="section" id="verstehen">
+   <div class="section-head"><div class="number">01</div><div><h2>Verstehen, was verlangt wird</h2><p class="sub">Lies die Aussagen. Entscheide: Was ist bei einer Erlebniserzählung wichtig?</p></div></div>
+   <div id="quiz1">
+    <div class="question" data-answer="1"><p class="qtitle">1. Wie lang soll die Erlebniserzählung sein?</p><div class="options">
+     <label class="option"><input type="radio" name="q1" value="0"> 100–150 Wörter</label><label class="option"><input type="radio" name="q1" value="1"> 200–250 Wörter</label><label class="option"><input type="radio" name="q1" value="2"> 300–350 Wörter</label></div><div class="feedback"></div></div>
+    <div class="question" data-answer="2"><p class="qtitle">2. In welcher Zeitform wird die Geschichte hauptsächlich geschrieben?</p><div class="options">
+     <label class="option"><input type="radio" name="q2" value="0"> Präsens</label><label class="option"><input type="radio" name="q2" value="1"> Perfekt</label><label class="option"><input type="radio" name="q2" value="2"> Präteritum</label></div><div class="feedback"></div></div>
+    <div class="question" data-answer="0"><p class="qtitle">3. Was muss mit den Reizwörtern passieren?</p><div class="options">
+     <label class="option"><input type="radio" name="q3" value="0"> Alle müssen vorkommen.</label><label class="option"><input type="radio" name="q3" value="1"> Mindestens drei müssen vorkommen.</label><label class="option"><input type="radio" name="q3" value="2"> Sie müssen in der Überschrift stehen.</label></div><div class="feedback"></div></div>
+    <div class="question" data-answer="0"><p class="qtitle">4. Wie wird der Höhepunkt beschrieben?</p><div class="options">
+     <label class="option"><input type="radio" name="q4" value="0"> In mindestens fünf Sätzen mit Gedanken, Gefühlen und Sinneseindrücken.</label><label class="option"><input type="radio" name="q4" value="1"> In einem kurzen Satz.</label><label class="option"><input type="radio" name="q4" value="2"> Nur mit direkter Rede.</label></div><div class="feedback"></div></div>
+    <div class="question" data-answer="1"><p class="qtitle">5. Welche Struktur ist typisch?</p><div class="options">
+     <label class="option"><input type="radio" name="q5" value="0"> Schluss – Einleitung – Hauptteil</label><label class="option"><input type="radio" name="q5" value="1"> Einleitung – Hauptteil – Schluss</label><label class="option"><input type="radio" name="q5" value="2"> Nur Hauptteil und Schluss</label></div><div class="feedback"></div></div>
+   </div>
+   <div class="inline-actions"><button class="btn primary" onclick="checkQuiz()">Antworten überprüfen</button><button class="btn" onclick="resetQuiz()">Zurücksetzen</button><span class="counter" id="quizScore" aria-live="polite"></span></div>
+  </section>
+
+  <section class="section" id="spannungsbogen">
+   <div class="section-head"><div class="number">02</div><div><h2>Den Spannungsbogen verstehen</h2><p class="sub">Eine gute Erlebniserzählung erzählt nicht einfach Ereignisse hintereinander. Die Spannung steigt langsam, bis etwas Entscheidendes passiert.</p></div></div>
+   <div class="steps">
+    <div class="step"><span class="tag">01 · Anfang</span><h3>Einleitung</h3><strong>Wer? Wann? Wo? Was?</strong><p>Stelle die Personen, den Ort und die Situation vor.</p><div class="example">Beispiel: Am vergangenen Samstag wanderte Mia mit ihrem Bruder Leon durch den Wald.</div></div>
+    <div class="step"><span class="tag">02 · Spannung wächst</span><h3>Steigerung</h3><strong>Etwas stimmt nicht.</strong><p>Ein Geräusch, eine Beobachtung oder ein unerwartetes Ereignis macht die Geschichte spannend.</p><div class="example">Beispiel: Plötzlich hörten sie ein lautes Knacken hinter den Bäumen.</div></div>
+    <div class="step"><span class="tag">03 · Wichtigster Moment</span><h3>Höhepunkt</h3><strong>Der spannendste Moment.</strong><p>Beschreibe, was passiert, was die Figuren wahrnehmen, denken und fühlen. Hier braucht die Geschichte besonders viele Details.</p></div>
+    <div class="step"><span class="tag">04 · Ende</span><h3>Schluss</h3><strong>Die Auflösung.</strong><p>Erkläre, wie die Situation endet und wie sich die Figuren danach fühlen.</p></div>
+   </div>
+   <h3>Übung: Ordne die Sätze zu</h3>
+   <p>Ordne jeden Satz dem passenden Abschnitt zu: Einleitung, Steigerung, Höhepunkt oder Schluss.</p>
+   <div class="sort-list" id="sortExercise">
+    <div class="sort-row" data-correct="Schluss"><span>1. Als ich endlich zu Hause war, erzählte ich meiner Mutter alles.</span><select aria-label="Abschnitt für Satz 1"><option value="">Abschnitt wählen …</option><option>Einleitung</option><option>Steigerung</option><option>Höhepunkt</option><option>Schluss</option></select></div>
+    <div class="sort-row" data-correct="Einleitung"><span>2. Am Freitagnachmittag fuhr ich mit meiner Freundin Emma zum See.</span><select aria-label="Abschnitt für Satz 2"><option value="">Abschnitt wählen …</option><option>Einleitung</option><option>Steigerung</option><option>Höhepunkt</option><option>Schluss</option></select></div>
+    <div class="sort-row" data-correct="Steigerung"><span>3. Auf einmal bemerkte ich, dass Emma nicht mehr neben mir war.</span><select aria-label="Abschnitt für Satz 3"><option value="">Abschnitt wählen …</option><option>Einleitung</option><option>Steigerung</option><option>Höhepunkt</option><option>Schluss</option></select></div>
+    <div class="sort-row" data-correct="Höhepunkt"><span>4. Ich rief ihren Namen, mein Herz raste und meine Hände zitterten.</span><select aria-label="Abschnitt für Satz 4"><option value="">Abschnitt wählen …</option><option>Einleitung</option><option>Steigerung</option><option>Höhepunkt</option><option>Schluss</option></select></div>
+   </div>
+   <div class="inline-actions"><button class="btn primary" onclick="checkSort()">Überprüfen</button><span class="counter" id="sortFeedback"></span></div>
+   <div class="callout"><strong>Merke:</strong> Die Einleitung macht neugierig, die Steigerung baut Spannung auf, der Höhepunkt ist besonders ausführlich und der Schluss löst die Situation auf.</div>
+  </section>
+
+  <section class="section" id="hoehepunkt">
+   <div class="section-head"><div class="number">03</div><div><h2>Den Höhepunkt lebendig beschreiben</h2><p class="sub">Das ist einer der wichtigsten Teile der Schularbeit.</p></div></div>
+   <p>Der Schüler soll nicht nur schreiben, <em>was</em> passiert, sondern auch, <em>wie</em> die Person den Moment erlebt.</p>
+   <div class="callout peach"><strong>Zu kurz und wenig spannend</strong><p>Leon öffnete die Tür. Ein Hund stand davor. Er hatte Angst.</p></div>
+   <div class="callout"><strong>Anschaulicher</strong><p>Langsam drückte Leon die quietschende Türklinke hinunter. Plötzlich sprang ein riesiger Hund aus dem dunklen Schuppen. Leon zuckte zusammen und wich erschrocken zurück. Sein Herz raste, und seine Knie zitterten. Er hörte das laute Bellen direkt vor sich und spürte, wie ihm kalter Schweiß über die Stirn rann. <em>Was sollte er jetzt tun?</em> „Bleib ganz ruhig!“, flüsterte er sich selbst zu.</p></div>
+   <h3>Übung: Mache die Sätze spannender</h3>
+   <p>Ergänze die Sätze mit passenden Gedanken, Gefühlen und Sinneseindrücken.</p>
+   <label class="small-label" for="peak1">1. Plötzlich hörte Anna ein Geräusch.</label><textarea id="peak1" placeholder="Was hörte Anna? Was dachte und fühlte sie? Was nahm sie wahr?"></textarea>
+   <label class="small-label" for="peak2">2. Tom öffnete langsam die geheimnisvolle Kiste.</label><textarea id="peak2" placeholder="Beschreibe den Moment möglichst anschaulich …"></textarea>
+   <label class="small-label" for="peak3">3. Auf einmal bemerkte Mia, dass ihr Bruder verschwunden war.</label><textarea id="peak3" placeholder="Was tat Mia? Was ging ihr durch den Kopf?"></textarea>
+   <div class="callout sage"><strong>Hilfreiche Formulierungen</strong>
+    <p><b>Gedanken:</b> <em>Was war das? / Das konnte doch nicht wahr sein! / Hoffentlich passierte nichts!</em></p>
+    <p><b>Gefühle:</b> <em>Sie war entsetzt. / Ihm wurde mulmig. / Panik stieg in ihr auf.</em></p>
+    <p><b>Sehen und Hören:</b> <em>Im Dunkeln erkannte er … / Ein schrilles Geräusch durchbrach die Stille.</em></p>
+    <p><b>Körperliche Reaktionen:</b> <em>Ihr Herz klopfte heftig. / Seine Hände zitterten.</em></p>
+    <p><b>Spannung:</b> <em>Langsam näherte sie sich … / Mit angehaltenem Atem … / Im nächsten Augenblick …</em></p>
+   </div>
+  </section>
+
+  <section class="section" id="praeteritum">
+   <div class="section-head"><div class="number">04</div><div><h2>Präteritum wiederholen</h2><p class="sub">Wandle die Sätze ins Präteritum um.</p></div></div>
+   <div class="callout"><strong>Beispiel:</strong> Mia geht nach Hause. → Mia <b>ging</b> nach Hause.</div>
+   <div id="preterite">
+    <label class="small-label">1. Mia geht allein nach Hause.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+    <label class="small-label">2. Plötzlich hört sie einen Schrei.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+    <label class="small-label">3. Sie nimmt ihr Handy aus der Tasche.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+    <label class="small-label">4. Ein Mann kommt auf sie zu.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+    <label class="small-label">5. Sie kann sich nicht bewegen.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+    <label class="small-label">6. Dann läuft sie schnell weg.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+    <label class="small-label">7. Ihr Bruder ruft die Polizei.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+    <label class="small-label">8. Am Ende sind alle erleichtert.</label><input class="answer-input" placeholder="Schreibe den Satz im Präteritum …">
+   </div>
+   <details><summary>Musterlösungen anzeigen</summary>
+    <p>1. Mia <b>ging</b> allein nach Hause.</p><p>2. Plötzlich <b>hörte</b> sie einen Schrei.</p><p>3. Sie <b>nahm</b> ihr Handy aus der Tasche.</p><p>4. Ein Mann <b>kam</b> auf sie zu.</p><p>5. Sie <b>konnte</b> sich nicht bewegen.</p><p>6. Dann <b>lief</b> sie schnell weg.</p><p>7. Ihr Bruder <b>rief</b> die Polizei.</p><p>8. Am Ende <b>waren</b> alle erleichtert.</p>
+   </details>
+  </section>
+
+  <section class="section" id="rede">
+   <div class="section-head"><div class="number">05</div><div><h2>Direkte Rede und Satzzeichen</h2><p class="sub">Setze die fehlenden Satzzeichen ein.</p></div></div>
+   <div class="callout peach"><p><b>A.</b> Anna rief Hilfe ich kann meinen Bruder nicht finden</p><p><b>B.</b> Was machst du hier fragte Lukas nervös</p><p><b>C.</b> Ich habe solche Angst flüsterte Mia</p><p><b>D.</b> Lauf schnell weg schrie Paul</p></div>
+   <label class="small-label" for="speech">Schreibe alle vier Sätze richtig auf.</label>
+   <textarea id="speech" style="min-height:150px" placeholder="A. …&#10;B. …&#10;C. …&#10;D. …"></textarea>
+   <details><summary>Merke dir: Satzzeichen bei direkter Rede</summary>
+    <p>„Geh sofort nach Hause!“, rief Anna.</p>
+    <p>„Was war das?“, fragte Lukas.</p>
+    <p>Mia flüsterte: „Ich habe solche Angst.“</p>
+    <p>„Pass auf!“, schrie Paul.</p>
+    <p>Achte darauf, ob die Begleitrede vor oder nach der direkten Rede steht und ob die direkte Rede mit einem Punkt, Fragezeichen oder Rufzeichen endet.</p>
+   </details>
+  </section>
+
+  <section class="section" id="reizwoerter">
+   <div class="section-head"><div class="number">06</div><div><h2>Reizwörter sinnvoll verbinden</h2><p class="sub">Bei der Schularbeit müssen alle Reizwörter vorkommen.</p></div></div>
+   <p>Sie sollen eine zusammenhängende Geschichte ergeben und nicht einfach als einzelne Wörter eingebaut werden.</p>
+   <h3>Übung: Plane eine Geschichte</h3>
+   <div class="wordbank"><span class="word">Mitternacht</span><span class="word">Schlüssel</span><span class="word">Keller</span><span class="word">Flüstern</span><span class="word">Taschenlampe</span><span class="word">Überraschung</span></div>
+   <p>Plane zuerst den Inhalt. Du musst noch keine ganze Geschichte schreiben.</p>
+   <label class="small-label" for="plan1">Einleitung — Wer ist die Hauptperson? Wo und wann spielt die Geschichte?</label><textarea id="plan1"></textarea>
+   <label class="small-label" for="plan2">Steigerung — Was ist ungewöhnlich? Wie entsteht Spannung?</label><textarea id="plan2"></textarea>
+   <label class="small-label" for="plan3">Höhepunkt — Was passiert im spannendsten Moment? Was denkt und fühlt die Hauptperson?</label><textarea id="plan3"></textarea>
+   <label class="small-label" for="plan4">Schluss — Wie wird das Geheimnis aufgelöst?</label><textarea id="plan4"></textarea>
+  </section>
+
+  <section class="section" id="generalprobe">
+   <div class="section-head"><div class="number">07</div><div><h2>Generalprobe: Erlebniserzählung mit Reizwörtern</h2><p class="sub">Jetzt kommt eine Übungsarbeit unter möglichst ähnlichen Bedingungen wie bei der Schularbeit.</p></div></div>
+   <div class="callout peach"><div class="eyebrow">Schreibauftrag · 200–250 Wörter</div><h3 style="margin-top:7px;font-size:1.55rem">Das Geheimnis im alten Haus</h3>
+    <p><b>Reizwörter:</b></p><div class="wordbank"><span class="word">Gewitter</span><span class="word">Fenster</span><span class="word">Nachbarin</span><span class="word">Hund</span><span class="word">Schlüssel</span><span class="word">Überraschung</span></div>
+    <p>Schreibe eine spannende Erlebniserzählung. Verwende alle sechs Reizwörter und gib deinen Figuren Namen.</p>
+   </div>
+   <div class="writing-head"><h3>Deine Geschichte</h3><span class="counter" id="wordCount">0 Wörter · Ziel: 200–250</span></div>
+   <textarea id="story" placeholder="Gib deiner Geschichte eine spannende Überschrift und beginne hier zu schreiben …"></textarea>
+   <div class="progress"><span id="wordProgress"></span></div>
+   <div class="inline-actions"><button class="btn" onclick="clearStory()">Text löschen</button><button class="btn primary" onclick="copyStory()">Geschichte kopieren</button></div>
+   <h3>Checkliste öffnen</h3>
+   <p class="sub">Prüfe deine Geschichte vor dem Abgeben. Die Fortschrittsanzeige zeigt, wie viele Punkte du kontrolliert hast.</p>
+   <div class="checklist" id="checks">
+    <label><input type="checkbox"> Ich habe eine spannende Überschrift gewählt.</label>
+    <label><input type="checkbox"> Meine Geschichte hat Einleitung, Hauptteil und Schluss.</label>
+    <label><input type="checkbox"> Der Spannungsbogen ist klar erkennbar.</label>
+    <label><input type="checkbox"> Ich beschreibe den Höhepunkt in mindestens fünf Sätzen.</label>
+    <label><input type="checkbox"> Ich verwende Gedanken, Gefühle und Sinneseindrücke.</label>
+    <label><input type="checkbox"> Ich habe alle sechs Reizwörter verwendet.</label>
+    <label><input type="checkbox"> Ich habe mindestens zwei Stellen mit direkter Rede eingebaut.</label>
+    <label><input type="checkbox"> Ich verwende das Präteritum.</label>
+    <label><input type="checkbox"> Ich beginne meine Sätze abwechslungsreich.</label>
+    <label><input type="checkbox"> Ich habe Rechtschreibung und Satzzeichen überprüft.</label>
+   </div>
+   <p class="counter" id="checkCount" style="margin-top:10px">0 von 10 Punkten überprüft</p>
+   <div class="progress"><span id="checkProgress"></span></div>
+   <details><summary>Geschichte korrigieren lassen — worauf solltest du achten?</summary>
+    <p>Prüfe zuerst den Inhalt: Sind alle Reizwörter sinnvoll eingebaut? Ist die Handlung verständlich und gibt es einen klaren Höhepunkt?</p>
+    <p>Prüfe danach den Aufbau: Gibt es eine Einleitung, eine spannende Steigerung, einen ausführlichen Höhepunkt und einen passenden Schluss?</p>
+    <p>Zum Schluss kontrolliere die Sprache: Präteritum, abwechslungsreiche Satzanfänge, passende Adjektive und Verben sowie die Zeichensetzung bei direkter Rede.</p>
+    <label class="small-label" for="revision">Notizen zur Überarbeitung</label><textarea id="revision" placeholder="Was möchtest du noch verbessern?"></textarea>
+   </details>
+  </section>
+  <div class="inline-actions"><button class="btn" onclick="saveWorkbook()">Eingaben speichern</button><button class="btn primary send-again" onclick="sendWorkbook()">Antworten senden</button><span class="counter" id="bottomSendStatus" role="status" aria-live="polite"></span></div>
+  <div class="footer">Ein Schritt nach dem anderen. Gute Geschichten entstehen durch genaue Beobachtung und lebendige Sprache.</div>
+ </main>
+</div>
+<div class="thankyou-overlay" id="thankYouModal" hidden>
+ <canvas class="fireworks" id="fireworksCanvas" aria-hidden="true"></canvas>
+ <div class="thankyou-card" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle" tabindex="-1">
+  <div class="thankyou-icon" aria-hidden="true">✧</div><p class="eyebrow">Dein Workbook wurde abgeschickt</p><h2 id="thankYouTitle">VIELEN DANK</h2><p>Deine Antworten sind angekommen. Danke fürs Mitmachen!</p><button class="btn primary" id="closeThankYou" type="button">Weiter üben</button>
+ </div>
+</div>
+<script>
+function checkQuiz(){
+ let correct=0,answered=0;
+ document.querySelectorAll('#quiz1 .question').forEach(q=>{
+  const selected=q.querySelector('input:checked'),fb=q.querySelector('.feedback');
+  fb.className='feedback';
+  if(!selected){fb.textContent='Bitte wähle eine Antwort.';fb.classList.add('bad');return}
+  answered++;
+  if(selected.value===q.dataset.answer){correct++;fb.textContent='Richtig — sehr gut!';fb.classList.add('good')}
+  else{fb.textContent='Noch nicht ganz. Lies die Aufgabe noch einmal.';fb.classList.add('bad')}
+ });
+ document.getElementById('quizScore').textContent=answered===5?`${correct} von 5 richtig`:`${answered} von 5 beantwortet`;
+}
+function resetQuiz(){document.querySelectorAll('#quiz1 input').forEach(i=>i.checked=false);document.querySelectorAll('#quiz1 .feedback').forEach(f=>{f.textContent='';f.className='feedback'});document.getElementById('quizScore').textContent=''}
+function checkSort(){
+ let correct=0,done=0;
+ document.querySelectorAll('#sortExercise .sort-row').forEach(r=>{let s=r.querySelector('select');if(s.value)done++;if(s.value===r.dataset.correct)correct++;s.style.borderColor=s.value?(s.value===r.dataset.correct?'#9bb59c':'#d6a49b'):'#e9e2dc'});
+ document.getElementById('sortFeedback').textContent=`${correct} von 4 richtig · ${done} beantwortet`;
+}
+const story=document.getElementById('story');
+function updateWords(){const text=story.value.trim();const count=text?text.split(/\s+/).length:0;document.getElementById('wordCount').textContent=`${count} Wörter · Ziel: 200–250`;document.getElementById('wordProgress').style.width=Math.min(100,count/250*100)+'%'}
+story.addEventListener('input',updateWords);
+function clearStory(){if(confirm('Möchtest du den Text wirklich löschen?')){story.value='';updateWords()}}
+async function copyStory(){try{await navigator.clipboard.writeText(story.value);alert('Deine Geschichte wurde kopiert.')}catch(e){story.select();document.execCommand('copy');alert('Deine Geschichte wurde kopiert.')}}
+function updateChecks(){const boxes=[...document.querySelectorAll('#checks input')],n=boxes.filter(b=>b.checked).length;document.getElementById('checkCount').textContent=`${n} von ${boxes.length} Punkten überprüft`;document.getElementById('checkProgress').style.width=(n/boxes.length*100)+'%'}
+document.querySelectorAll('#checks input').forEach(b=>b.addEventListener('change',updateChecks));
+const WORKBOOK_KEY='erlebniszaehlung-workbook-v1';
+const workbookControls=[...document.querySelectorAll('input,textarea,select')];
+function labelControl(el,index){
+ if(el.type==='radio')return el.closest('.question')?.querySelector('.qtitle')?.textContent.trim()||el.name;
+ if(el.type==='checkbox')return el.closest('label')?.textContent.trim()||`Checkliste ${index+1}`;
+ if(el.closest('.question'))return `${el.closest('.question').querySelector('.qtitle')?.textContent.trim()||'Aufgabe'} — ${el.id||index+1}`;
+ if(el.id){const label=[...document.querySelectorAll('label[for]')].find(item=>item.htmlFor===el.id);if(label)return label.textContent.trim();return el.id}
+ const previous=el.previousElementSibling;if(previous?.classList.contains('small-label'))return previous.textContent.trim();
+ return el.placeholder||`Eingabe ${index+1}`;
+}
+workbookControls.forEach((el,index)=>{el.dataset.answer=labelControl(el,index)});
+function collectAnswers(){const answers={},selectedRadios=new Map();workbookControls.forEach(el=>{if(el.type==='radio'){if(el.checked)selectedRadios.set(el.name,{label:el.dataset.answer,value:el.value});return}if(el.type==='checkbox'){if(el.checked)answers[el.dataset.answer]='✓';return}const value=el.value.trim();if(value)answers[el.dataset.answer]=value});selectedRadios.forEach(item=>answers[item.label]=item.value);return answers}
+function saveWorkbook(){try{localStorage.setItem(WORKBOOK_KEY,JSON.stringify(collectAnswers()));setSendStatus('Deine Eingaben wurden in diesem Browser gespeichert.')}catch(e){setSendStatus('Speichern ist in diesem Browser nicht verfügbar.')}}
+function loadWorkbook(){try{const answers=JSON.parse(localStorage.getItem(WORKBOOK_KEY)||'{}');workbookControls.forEach(el=>{const value=answers[el.dataset.answer];if(el.type==='radio')el.checked=value===el.value;else if(el.type==='checkbox')el.checked=value==='✓';else if(value!==undefined)el.value=value})}catch(e){}}
+function setSendStatus(message){document.querySelectorAll('#sendStatus,#bottomSendStatus').forEach(el=>el.textContent=message)}
+async function sendWorkbook(){const buttons=[...document.querySelectorAll('.top-actions button[onclick="sendWorkbook()"],.send-again')];buttons.forEach(button=>button.disabled=true);setSendStatus('Deine Antworten werden gesendet …');try{const response=await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Vorbereitung auf die Schularbeit — Erlebniserzählung',answers:collectAnswers()})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Senden fehlgeschlagen.');setSendStatus('Deine Antworten wurden gesendet.');openThankYou()}catch(error){setSendStatus(error.message||'Senden nicht möglich. Bitte später erneut versuchen.');document.getElementById('bottomSendStatus').scrollIntoView({behavior:'smooth',block:'center'})}finally{buttons.forEach(button=>button.disabled=false)}}
+let previousFocus=null,fireworkFrame=0,fireworkResize=null;
+function openThankYou(){const modal=document.getElementById('thankYouModal');previousFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('closeThankYou').focus();startCelebration()}
+function closeThankYou(){const modal=document.getElementById('thankYouModal');if(modal.hidden)return;modal.hidden=true;document.body.style.overflow='';cancelAnimationFrame(fireworkFrame);if(fireworkResize)window.removeEventListener('resize',fireworkResize);const canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);modal.querySelectorAll('.confetti-piece').forEach(piece=>piece.remove());if(previousFocus?.focus)previousFocus.focus()}
+function startCelebration(){const modal=document.getElementById('thankYouModal'),canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);let width=0,height=0,frame=0;const colors=['#79658e','#b6a5c5','#f1c978','#e9989a','#91b89a','#91c7d7'],particles=[];fireworkResize=()=>{width=window.innerWidth;height=window.innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};fireworkResize();window.addEventListener('resize',fireworkResize);for(let i=0;i<105;i++){const piece=document.createElement('i');piece.className='confetti-piece';piece.style.setProperty('--x',Math.random()*100+'%');piece.style.setProperty('--color',colors[i%colors.length]);piece.style.setProperty('--duration',2.7+Math.random()*2+'s');piece.style.setProperty('--delay',Math.random()*.8+'s');piece.style.setProperty('--drift',`${Math.random()*180-90}px`);piece.style.setProperty('--spin',`${Math.random()*1200-600}deg`);modal.appendChild(piece)}function burst(x,y){for(let i=0;i<48;i++){const angle=Math.PI*2*i/48,speed=1.2+Math.random()*3.3;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:65+Math.random()*35,max:100,color:colors[Math.floor(Math.random()*colors.length)],size:1.5+Math.random()*2.4})}}function animate(){if(modal.hidden)return;ctx.clearRect(0,0,width,height);if(frame===3)burst(width*.28,height*.34);if(frame===40)burst(width*.72,height*.29);if(frame===76)burst(width*.5,height*.43);for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.993;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;frame++;if(frame<230)fireworkFrame=requestAnimationFrame(animate);else ctx.clearRect(0,0,width,height)}animate()}
+document.getElementById('closeThankYou').addEventListener('click',closeThankYou);
+document.getElementById('thankYouModal').addEventListener('click',event=>{if(event.target.id==='thankYouModal')closeThankYou()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeThankYou()});
+loadWorkbook();updateWords();updateChecks();
+</script>
+</body>
+</html>

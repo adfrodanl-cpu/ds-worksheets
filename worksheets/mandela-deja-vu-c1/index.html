@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mandela-Effekt & Déjà-vu · C1 Workbook</title>
+<style>
+:root{--ink:#302b36;--muted:#77717c;--paper:#f6f2ec;--white:#fffdfa;--lav:#eee8f4;--violet:#766482;--peach:#f6e8df;--line:#e8e0e8;--shadow:0 12px 34px rgba(54,43,61,.07)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.72;font-size:15px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(250,247,243,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,54px);gap:16px}
+.brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);font-weight:700} .actions{display:flex;gap:8px;flex-wrap:wrap} button{border:1px solid #dcd2e1;background:#fff;border-radius:999px;padding:9px 15px;color:#51445b;font:600 12px inherit;cursor:pointer}button.primary{background:var(--violet);color:white;border-color:var(--violet)}
+.shell{max-width:1100px;margin:38px auto 80px;padding:0 22px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px} aside{position:sticky;top:76px;align-self:start;background:#fffdfa;border:1px solid var(--line);border-radius:18px;padding:20px 16px;box-shadow:var(--shadow);max-height:calc(100vh - 100px);overflow:auto} aside .navtitle{font-family:Georgia,serif;font-size:20px;margin:0 0 12px} aside a{display:block;color:#6d6471;text-decoration:none;font-size:12px;padding:7px 9px;border-radius:8px;line-height:1.4}aside a:hover{background:var(--lav);color:#493c54}
+main{min-width:0} .paper{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:clamp(24px,5vw,62px);overflow:hidden} .intro{padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:30px} .eyebrow{color:var(--violet);letter-spacing:.18em;text-transform:uppercase;font-size:10px;font-weight:700} h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(38px,6vw,64px);margin:12px 0 18px}h2{font-size:clamp(27px,4vw,38px);margin:52px 0 20px;padding-top:18px;border-top:1px solid var(--line)}h3{font-size:23px;margin:32px 0 14px;color:#574b60}p{margin:12px 0}strong{color:#403649}ul,ol{padding-left:24px}li{padding-left:4px;margin:6px 0} blockquote{background:var(--peach);border-left:3px solid #d5a995;margin:22px 0;padding:16px 22px;border-radius:0 14px 14px 0} blockquote p{margin:0} table{width:100%;border-collapse:collapse;margin:20px 0;font-size:13px}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}th{background:var(--lav);font-weight:650} .source-image{margin:22px 0 28px;background:#f4eff6;border:1px solid var(--line);padding:10px;border-radius:16px}.source-image img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:#fff}figcaption{font-size:11px;color:var(--muted);padding:8px 5px 2px}a{color:#766482;overflow-wrap:anywhere} .meta{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.pill{background:var(--lav);color:#5e4e68;padding:6px 11px;border-radius:999px;font-size:11px} .lead{font-family:Georgia,serif;font-size:20px;line-height:1.55;color:#554b5c} .task-workspace{margin:22px 0 36px;padding:18px;background:#f5f0f7;border:1px solid #e7deeb;border-radius:16px}.task-workspace label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#776781;font-weight:700;margin-bottom:8px}.task-workspace textarea{width:100%;min-height:100px;resize:vertical;border:1px solid #e2d9e6;border-radius:10px;padding:12px;background:#fffdfa;color:var(--ink);font:14px/1.6 inherit;outline-color:#9d8baa}.task-workspace small{display:block;color:var(--muted);margin-top:6px;font-size:10px}.tip{background:#f8eee8;border-radius:12px;padding:14px 18px}.endnote{margin-top:44px;padding:22px;border-radius:16px;background:var(--lav);font-family:Georgia,serif;font-size:18px} .cover-rule{width:56px;height:2px;background:#c6b5d0;margin:24px 0}
+.position-question{margin:13px 0 20px;padding:15px 16px;background:#faf8fc;border:1px solid var(--line);border-radius:13px}.position-options{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.position-choice:hover,.position-choice[aria-pressed="true"]{background:var(--lav);border-color:var(--violet);color:#493c54;box-shadow:0 0 0 2px #76648218}.position-choice[aria-pressed="true"]{font-weight:700}.send-status{font-size:11px;color:var(--muted);align-self:center;min-height:1em}.bottom-actions{margin:18px 0 0}.thankyou-overlay[hidden]{display:none!important}.thankyou-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(48,43,54,.48);backdrop-filter:blur(7px);overflow:hidden}.thankyou-overlay canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.thankyou-card{position:relative;z-index:2;width:min(460px,100%);padding:36px 28px;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:23px;box-shadow:0 22px 74px rgba(40,30,50,.22);animation:thanksIn .4s ease both}.thankyou-card h2{margin:5px 0 10px;padding:0;border:0;color:var(--violet);font:500 clamp(2.1rem,8vw,3.2rem)/1.1 Georgia,serif}.thankyou-card p{color:var(--muted);margin:0 0 22px}.thankyou-star{color:var(--violet);font:3rem Georgia,serif;animation:starPulse .9s ease-in-out infinite alternate}.confetti{position:absolute;z-index:1;left:var(--x);top:-16px;width:9px;height:14px;border-radius:2px;background:var(--color);animation:confettiFall var(--duration) ease-in var(--delay) forwards;pointer-events:none}@keyframes thanksIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes starPulse{to{transform:rotate(18deg) scale(1.12);text-shadow:0 0 23px #c9b6d6}}@keyframes confettiFall{to{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:.95}}
+@media(max-width:800px){.shell{display:block;margin-top:18px}aside{position:relative;top:auto;max-height:none;margin-bottom:16px}aside nav{display:flex;overflow:auto;gap:4px}aside a{white-space:nowrap}.paper{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){.thankyou-card,.thankyou-star,.confetti{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media print{@page{size:A4;margin:16mm}body{background:#fff;font-size:10.5pt}.topbar,aside,.task-workspace small,.thankyou-overlay{display:none!important}.shell{display:block;max-width:none;margin:0;padding:0}.paper{box-shadow:none;border:0;border-radius:0;padding:0}h2{break-before:page;margin-top:0}h3{break-after:avoid}.source-image{break-inside:avoid}.source-image img{max-height:210px}.task-workspace{background:#fff;border:1px solid #bbb;break-inside:avoid}.task-workspace textarea{min-height:65px;border:1px solid #bbb}a{color:inherit;text-decoration:none}}
+</style></head><body>
+<header class="topbar"><div class="brand">Editorial learning studio · C1</div><div class="actions"><button onclick="window.print()" class="primary">Drucken / PDF speichern</button><button onclick="toggleAnswers()">Antwortfelder ein-/ausblenden</button><button onclick="saveWorkbook()">Antworten speichern</button><button onclick="clearAnswers()">Eingaben löschen</button><button onclick="sendWorkbook()">Antworten senden</button><span class="send-status" id="sendStatus" role="status" aria-live="polite"></span></div></header>
+<div class="shell"><aside><p class="navtitle">Inhalt</p><nav id="navigation"></nav></aside><main><article class="paper"><div class="intro"><div class="eyebrow">C1 · 90 Minuten · Schwerpunkt Sprechen</div><h1>Mandela-Effekt<br>&amp; Déjà-vu</h1><div class="cover-rule"></div><p class="lead">Die trügerische Sicherheit unserer Erinnerungen</p><div class="meta"><span class="pill">Kritisches Denken</span><span class="pill">Argumentation</span><span class="pill">Gedächtnis</span></div></div><div id="content"><p>Я б побудувала цю тему для C1 не як урок про загадкові явища, а як <strong>розслідування людської пам’яті</strong>: чому ми впевнені, що щось пам’ятаємо, звідки береться відчуття, що ситуація вже відбувалася, і чи можна довіряти власним спогадам.</p>
+<p>Так можна поєднати психологію, критичне мислення, аргументацію, спонтанне говоріння та граматику C1. І головне — учень не просто відповідатиме на запитання, а постійно висуватиме гіпотези, аналізуватиме докази, сперечатиметься й захищатиме власну позицію.</p>
+<h1><strong>Unterricht: Mandela-Effekt &amp; Déjà-vu</strong></h1>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/UJO0JOvttC1o6JavcKxTJF9-rhR5Is-5-JAQncCZTCMrLLoLdP3PmGtfdqdwTF5CtJAURIXVPet6xXTX54kuNgIaVarv58uGrlBAxFzSHm86QY4Atio9bNWHvA_dXAk08CLxRrz7F-pxUr8g-7Hp59O8zb-7yg9GvcD-3pNFkOk?purpose=inline" alt="The Dark Allure of Unreliable Memories in Fiction  – Cristi Cruceanu" loading="lazy"><figcaption>The Dark Allure of Unreliable Memories in Fiction  – Cristi Cruceanu</figcaption></figure>
+<h2><strong>Die trügerische Sicherheit unserer Erinnerungen</strong></h2>
+<p>Niveau C1 · 90 Minuten · Schwerpunkt: Sprechen</p>
+<p><strong>Leitfrage:</strong> Können wir unseren eigenen Erinnerungen wirklich vertrauen?</p>
+<p>Grammatik: Konjunktiv II, Modalverben in der Vergangenheit, Konzessivsätze, Vermutungen und Einschränkungen.</p>
+<h2><strong>1. Einstieg: Wie sicher bist du dir? (8 Min.)</strong></h2>
+<h3><strong>Aufgabe 1 – Position beziehen</strong></h3>
+<p>Lies die Aussagen und entscheide spontan, inwieweit du ihnen zustimmst. Begründe jede Antwort ausführlich.</p>
+<p>1. Ich vertraue meinem Gedächtnis mehr als Fotos oder Videos.</p>
+<p>Stimme voll und ganz zu.</p>
+<p>Stimme teilweise zu.</p>
+<p>Stimme eher nicht zu.</p>
+<p>Stimme überhaupt nicht zu.</p>
+<p>Kann man sich an etwas lebhaft erinnern und trotzdem falschliegen?</p>
+<p>2. Wenn sich etwas absolut real anfühlt, muss es einen Grund dafür geben.</p>
+<p>Stimme voll und ganz zu.</p>
+<p>Stimme teilweise zu.</p>
+<p>Stimme eher nicht zu.</p>
+<p>Stimme überhaupt nicht zu.</p>
+<p>Muss dieser Grund etwas Übernatürliches sein?</p>
+<p>3. Zwei Menschen können sich an dasselbe Ereignis erinnern und trotzdem beide ehrlich sein, obwohl ihre Erinnerungen widersprüchlich sind.</p>
+<p>Stimme voll und ganz zu.</p>
+<p>Stimme teilweise zu.</p>
+<p>Stimme eher nicht zu.</p>
+<p>Stimme überhaupt nicht zu.</p>
+<p>Wie entstehen solche Widersprüche?</p>
+<p>4. Je überzeugter jemand von einer Erinnerung ist, desto wahrscheinlicher ist sie richtig.</p>
+<p>Stimme voll und ganz zu.</p>
+<p>Stimme teilweise zu.</p>
+<p>Stimme eher nicht zu.</p>
+<p>Stimme überhaupt nicht zu.</p>
+<p>Ist Überzeugung ein Beweis für Wahrheit?</p>
+<p><strong>Redemittel für die Diskussion</strong></p>
+<ul>
+<li>Ich würde zwischen … und … unterscheiden.</li>
+<li>Auf den ersten Blick erscheint mir diese Aussage plausibel, allerdings …</li>
+<li>Ich bin nicht unbedingt davon überzeugt, dass …</li>
+<li>Entscheidend ist meines Erachtens die Frage, ob …</li>
+<li>Das würde ich insofern relativieren, als …</li>
+<li>Man sollte nicht außer Acht lassen, dass …</li>
+</ul>
+<h2><strong>2. Der Mandela-Effekt: Was haben wir wirklich in Erinnerung? (12 Min.)</strong></h2>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/_gaUrO3P6Tg1bLyBNdFmBT0l2SpZZVMM-vgVQ10-_M1XQBG0GKYWw2C3h4xvr1haK9oToYSDxBvd3L2AWvWSGP1027JbLZ71efd-VHMj6JXrv5y0qar6Ae8VQXU7flESxAefR6BuoX6kxyW9UZQPfylxONgfhSpmUvK7M81xwHQ?purpose=inline" alt="BoardGameGeek" loading="lazy"><figcaption>BoardGameGeek</figcaption></figure>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/VHNK0f7ylmVA0WUqRaLgwuz6lpyMhf2M2_Yz27jdSOFw0AAgu-xQ81FOwca6CfBsPmZpvEmzcOPXZNtxMlwTlwTTreMmg5woVoVAj5O1oTZhWOod5DDXJt5PJiklPsB9448FDu7lMtVkg8xgxFwXrj7ifAStiWvrNTIES12P0h0?purpose=inline" alt="Pikachu Cards &amp;amp; Artwork | The Art of Pokémon" loading="lazy"><figcaption>Pikachu Cards &amp; Artwork | The Art of Pokémon</figcaption></figure>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/rgZR68NzTA7uRyi74piP3p-2rR47QqOeNqFNB7wJB-8V1MZ59CG7sUZ36FzZfq95TrHonnuUNUmECdEmcNzxoPDhn4j1DCyjRLtHLOo0I1wmWYY1cjMDWmlIUwC7rPZOUopRQxiLSuopxH5J6Cag31gbzbTx5FAZUKh7atrQ88g?purpose=inline" alt="The Strange History of the Fruit of the Loom Tag &amp;amp; Logo" loading="lazy"><figcaption>The Strange History of the Fruit of the Loom Tag &amp; Logo</figcaption></figure>
+<p>6</p>
+<h3><strong>Aufgabe 2 – Erinnerungen auf dem Prüfstand</strong></h3>
+<p>Lies die drei Fälle. Versuche zunächst, ohne zu recherchieren, zu erklären, was dir bekannt vorkommt und wie sicher du dir bist.</p>
+<p><strong>Fall A: Monopoly</strong></p>
+<p>Viele Menschen erinnern sich an die Monopoly-Figur als einen älteren Herrn mit einem Monokel. Die klassische Figur wird jedoch ohne Monokel dargestellt.</p>
+<p><strong>Fall B: Pikachu</strong></p>
+<p>Manche Menschen stellen sich die Schwanzspitze von Pikachu mit einer schwarzen Färbung vor. In der bekannten offiziellen Gestaltung ist die Schwanzspitze gelb; an der Schwanzwurzel befindet sich eine braune Stelle.</p>
+<p><strong>Fall C: Fruit of the Loom</strong></p>
+<p>Einige Menschen erinnern sich an ein Füllhorn hinter den Früchten des Logos. Die bekannte historische Logo-Gestaltung wird jedoch ohne dieses Füllhorn gezeigt.</p>
+<p>Hinweis: Diese Beispiele illustrieren verbreitete Berichte über falsche Erinnerungen. Sie belegen nicht, wie häufig jede einzelne Erinnerung vorkommt oder wodurch sie verursacht wird.</p>
+<h3><strong>Aufgabe 3 – Ermittlungsrunde</strong></h3>
+<p>Beantworte die Fragen nicht mit einem einzigen Satz. Entwickle eine Hypothese und verteidige sie.</p>
+<ol>
+<li>Was könnte erklären, dass Menschen ähnliche falsche Erinnerungen haben?</li>
+<li>Inwiefern könnten vertraute Bilder, Stereotype oder kulturelle Einflüsse eine Rolle spielen?</li>
+<li>Warum fällt es uns möglicherweise schwerer, eine falsche Erinnerung aufzugeben, wenn viele andere Menschen sie ebenfalls teilen?</li>
+<li>Ab welchem Punkt wird aus einer persönlichen Erinnerung eine kollektive Überzeugung?</li>
+<li>Was wäre ein überzeugender Beleg dafür, dass sich ein Logo oder eine Figur tatsächlich verändert hat?</li>
+</ol>
+<p><strong>Zusatzaufgabe:</strong> Wähle einen Fall aus und formuliere zwei unterschiedliche Erklärungen: eine psychologische und eine, die du zunächst für unwahrscheinlich hältst. Erkläre anschließend, welche Belege du für jede Erklärung benötigen würdest.</p>
+<h2><strong>3. Wortschatz auf C1-Niveau (8 Min.)</strong></h2>
+<h3><strong>Aufgabe 4 – Präziser statt allgemeiner sprechen</strong></h3>
+<p>Ordne die Begriffe den Definitionen zu. Verwende danach mindestens fünf davon in einer eigenen Erklärung des Mandela-Effekts.</p>
+<p><strong>1. dieFehl erinnerung</strong></p>
+<p>Eine Erinnerung, die nicht mit dem tatsächlichen Geschehen übereinstimmt.</p>
+<p><strong>2. die Suggestion</strong></p>
+<p>Die Beeinflussung einer Person, sodass sie bestimmte Vorstellungen oder Erinnerungen entwickelt.</p>
+<p><strong>3. die kollektive Erinnerung</strong></p>
+<p>Vorstellungen über die Vergangenheit, die von einer Gruppe geteilt werden.</p>
+<p><strong>4. die Wahrnehmungsverzerrung</strong></p>
+<p>Eine systematische Abweichung davon, wie etwas wahrgenommen oder interpretiert wird.</p>
+<p><strong>5. die subjektive Gewissheit</strong></p>
+<p>Das persönliche Gefühl, dass etwas zweifellos richtig ist.</p>
+<p><strong>6. die Rekonstruktion</strong></p>
+<p>Das erneute Zusammensetzen oder Herstellen von etwas aus einzelnen Informationen.</p>
+<p><strong>7. die Erinnerungsdiskrepanz</strong></p>
+<p>Eine Abweichung zwischen verschiedenen Erinnerungen oder zwischen Erinnerung und Beleg.</p>
+<p><strong>8. die Beweislast</strong></p>
+<p>Die Verpflichtung, eine Behauptung durch geeignete Belege zu stützen.</p>
+<p><strong>Diskussionsimpulse</strong></p>
+<ul>
+<li>Ist eine kollektive Erinnerung automatisch zuverlässiger als eine individuelle?</li>
+<li>Inwiefern können Suggestion und soziale Medien die Rekonstruktion unserer Erinnerungen beeinflussen?</li>
+<li>Warum sollte man subjektive Gewissheit nicht mit objektiver Wahrheit gleichsetzen?</li>
+<li>Bei wem liegt die Beweislast, wenn jemand behauptet, ein historisches Ereignis sei anders verlaufen, als es dokumentiert ist?</li>
+</ul>
+<h2><strong>4. Grammatik: Vermutungen, Zweifel und hypothetische Erklärungen (10 Min.)</strong></h2>
+<p>Hier wiederholst du Strukturen, die sich auf C1 besonders gut für differenziertes Argumentieren eignen.</p>
+<h3><strong>Aufgabe 5 – Formuliere differenzierter</strong></h3>
+<p>Formuliere die Aussagen mithilfe der angegebenen Konstruktionen um. Die Bedeutung soll möglichst erhalten bleiben.</p>
+<p>1. Vielleicht haben wir das Logo falsch in Erinnerung.<br />
+<strong>→ Es könnte sein, dass …</strong></p>
+<p>2. Ich bin sicher, dass wir die Szene schon einmal erlebt haben, aber ich kann mich nicht erinnern, wann.<br />
+<strong>→ Obwohl …, …</strong></p>
+<p>3. Es ist möglich, dass andere Menschen unsere Erinnerungen beeinflusst haben.<br />
+<strong>→ Möglicherweise …</strong></p>
+<p>4. Ich habe die Erinnerung nicht überprüft. Deshalb kann ich nicht behaupten, dass sie stimmt.<br />
+<strong>→ Ohne …, könnte ich nicht …</strong></p>
+<p>5. Ich dachte, dass die Situation schon einmal passiert war. Tatsächlich war sie neu.<br />
+<strong>→ Ich hatte den Eindruck, …, obwohl …</strong></p>
+<p>6. Es gibt keine eindeutigen Belege für eine Veränderung. Trotzdem halten manche Menschen an ihrer Überzeugung fest.<br />
+<strong>→ Selbst wenn …, …</strong></p>
+<h3><strong>Aufgabe 6 – Modalverben in der Vergangenheit</strong></h3>
+<p>Ergänze die Sätze mit einer passenden Form: <em>muss, müsste, könnte, dürfte, kann</em> oder einer entsprechenden Vergangenheitsform.</p>
+<ol>
+<li>Die Person erinnert sich sehr lebhaft an das Ereignis. Sie __________ es trotzdem falsch abgespeichert haben.</li>
+<li>Wenn wir die alten Aufnahmen hätten, __________ wir unsere Erinnerung überprüfen.</li>
+<li>Die Szene kam mir unglaublich vertraut vor. Ich __________ sie schon einmal gesehen haben.</li>
+<li>Dass sich mehrere Personen ähnlich erinnern, __________ auf gemeinsame Einflüsse zurückzuführen sein.</li>
+<li>Ohne weitere Belege __________ man aus dieser Erinnerung keine sichere Schlussfolgerung ziehen.</li>
+<li>Rückblickend __________ ich die Situation mit einem früheren Erlebnis verwechselt haben.</li>
+</ol>
+<p><strong>Sprechtransfer:</strong> Wähle zwei Sätze und entwickle daraus eine längere Erklärung. Du musst begründen, warum deine gewählte Modalverbform besser passt als eine Alternative.</p>
+<p>Merke: „muss … gewesen sein“ drückt eine starke Schlussfolgerung aus; „könnte … gewesen sein“ eine Möglichkeit. „dürfte … gewesen sein“ signalisiert eine begründete, aber vorsichtige Vermutung.</p>
+<h2><strong>5. Déjà-vu: Warum fühlt sich ein neuer Moment vertraut an? (12 Min.)</strong></h2>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/TQX7kMkKvzteSI1oI1ZIYkM73bqG54xfTjMQW1MPHQG-R5HPcpZWvO_TmV_ipxNPvSPXcC4BJGeOt3_g5-qadJweSkSGMfOpiwlTqDZ3hLNSp5MmIZJDlzWQcpADz5aVP4N99iUi2jUdJsRKW4pSJGo22OuNOwrPhCuitzNYAcM?purpose=inline" alt="The Ghost of a Memory: Decoding the Déjà Vu | by Sarandha Gautam ♥ | Medium" loading="lazy"><figcaption>The Ghost of a Memory: Decoding the Déjà Vu | by Sarandha Gautam ♥ | Medium</figcaption></figure>
+<p><a href="https://medium.com/%40sarandhagautamg/the-ghost-of-a-memory-decoding-the-d%C3%A9j%C3%A0-vu-a184fa9d779a?utm_source=chatgpt.com">medium.com</a></p>
+<h3><strong>Aufgabe 7 – Ein Gedankenexperiment</strong></h3>
+<p>Lies die Situation.</p>
+<blockquote>
+<p>Du betrittst zum ersten Mal ein Café in einer fremden Stadt. Plötzlich hast du das starke Gefühl, genau diesen Moment schon erlebt zu haben. Du kennst angeblich die nächste Bewegung deines Freundes, die Geräusche im Hintergrund und sogar die Art, wie das Licht durch das Fenster fällt. Das Gefühl hält nur kurz an. Danach kannst du nicht erklären, woher es kam.</p>
+</blockquote>
+<p><strong>Diskutiere:</strong></p>
+<ol>
+<li>Wie würdest du das Gefühl beschreiben, ohne sofort eine Erklärung dafür zu liefern?</li>
+<li>Warum könnte ein Moment vertraut wirken, obwohl du weißt, dass du ihn noch nie erlebt hast?</li>
+<li>Welche Rolle könnten ähnliche Orte, Stimmungen oder unbewusste Assoziationen spielen?</li>
+<li>Muss ein starkes Gefühl immer auf eine konkrete Erinnerung zurückgehen?</li>
+<li>Warum suchen Menschen manchmal lieber nach einer außergewöhnlichen Erklärung als nach einer alltäglichen?</li>
+<li>Würdest du ein Déjà-vu als Beweis für Wiedergeburt, Vorahnungen oder parallele Realitäten akzeptieren? Warum oder warum nicht?</li>
+</ol>
+<h3><strong>Aufgabe 8 – Drei Erklärungsmodelle</strong></h3>
+<p>Lies die drei Hypothesen und beurteile, wie plausibel sie dir erscheinen.</p>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/nADLGx1FImCRz6-OSlbJ2R4AazctNUA_1K-hT94TNBcrhK3o9WrnYhJrDIR5K-7vq44EBLzst3vvey4iMCd20Y6RsGfA0l7ESeG-6g_407aDnomkXMcEOq6tH_jTWom3DgB9yAoYkywibGdRjyMi3JShOQeIePPp3ksZeS8qF_w?purpose=inline" alt="Frontiers | Short-term memory retrieval enhances brain functional connectivity" loading="lazy"><figcaption>Frontiers | Short-term memory retrieval enhances brain functional connectivity</figcaption></figure>
+<p><strong>Modell A: Verarbeitung und Vertrautheit</strong></p>
+<p>Das Gefühl könnte damit zusammenhängen, wie das Gehirn Vertrautheit und bewusste Erinnerung verarbeitet. Ein Moment fühlt sich bekannt an, ohne dass eine konkrete frühere Situation abrufbar ist.</p>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/hwl_Fi4Qw6Jgh7sbEZUmUpLXrcs5UVkBdTNgyv52sb9t1jrz4eQ-eR1m4RKUWXq3BlQu4gCu9AVu5WUewjNhpYvQUDS0JcmukIcgHAdHHVxOZlMVV9yKRcJEsVl8gn3DyLieAVWPyeJswckMEhzfDaHizkrihfM-rx17Z6V4uAs?purpose=inline" alt="Photography Trends of the 2010s" loading="lazy"><figcaption>Photography Trends of the 2010s</figcaption></figure>
+<p><strong>Modell B: Unbewusste Ähnlichkeiten</strong></p>
+<p>Eine aktuelle Situation könnte unbewusst Ähnlichkeiten mit früheren Erlebnissen aufweisen. Diese Ähnlichkeiten lösen möglicherweise ein Gefühl der Vertrautheit aus.</p>
+<figure class="source-image"><img src="https://images.openai.com/static-rsc-4/PWjI8ILnR5BweDjCflwwa0nWR7GVKjKoAQHADyf76T5WDxnFoRXQaSAjtPF-recJM3yF2nBjzRvEUHd9XVxvetmQh0RiXKangW_iQt3t_raGB_gDHscUHzL1hnTPVlEonITTIuCBK4mpBqNUcPsGKt_NWktw-Lib17JZRaxO9uc?purpose=inline" alt="Do parallel worlds exist? Is Our Reality Part of a Multiverse?" loading="lazy"><figcaption>Do parallel worlds exist? Is Our Reality Part of a Multiverse?</figcaption></figure>
+<p><strong>Modell C: Außergewöhnliche Erklärungen</strong></p>
+<p>Manche Menschen bringen Déjà-vus mit Vorahnungen, Wiedergeburt oder parallelen Realitäten in Verbindung. Solche Deutungen sind kulturell und persönlich interessant, aber nicht wissenschaftlich als Erklärung des Phänomens belegt.</p>
+<p><strong>Diskussionsauftrag:</strong> Wähle das plausibelste Modell. Formuliere ein Argument dafür, ein Gegenargument und eine offene Frage. Erkläre außerdem, welche Beobachtungen oder Untersuchungen deine Einschätzung verändern könnten.</p>
+<p>Nützliche Formulierungen:</p>
+<ul>
+<li>Die naheliegendste Erklärung wäre meines Erachtens …</li>
+<li>Ich würde diese Hypothese nicht vorschnell ausschließen, allerdings …</li>
+<li>Dafür spricht, dass …; dagegen lässt sich einwenden, dass …</li>
+<li>Diese Erklärung ist zwar denkbar, aber daraus folgt keineswegs, dass …</li>
+<li>Solange keine belastbaren Belege vorliegen, sollte man …</li>
+<li>Meine Einschätzung wäre anders, wenn …</li>
+</ul>
+<h2><strong>6. Sprechaufgabe: Mandela-Effekt vs. Déjà-vu (10 Min.)</strong></h2>
+<h3><strong>Aufgabe 9 – Gemeinsamkeiten und Unterschiede</strong></h3>
+<p>Vergleiche die beiden Phänomene anhand der folgenden Aspekte.</p>
+<table>
+<thead>
+<tr>
+  <th>Aspekt</th>
+  <th>Mandela-Effekt</th>
+  <th>Déjà-vu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Was erlebt die Person?</td>
+  <td>Eine Erinnerung scheint mit dokumentierten Fakten nicht übereinzustimmen.</td>
+  <td>Ein gegenwärtiger Moment fühlt sich bereits erlebt an.</td>
+</tr>
+<tr>
+  <td>Zeitliche Orientierung</td>
+  <td>Häufig Bezug auf die Vergangenheit.</td>
+  <td>Gegenwart mit einem Gefühl von Vergangenheit.</td>
+</tr>
+<tr>
+  <td>Soziale Dimension</td>
+  <td>Kann von mehreren Menschen geteilt werden.</td>
+  <td>Wird oft als individuelles Erlebnis beschrieben.</td>
+</tr>
+<tr>
+  <td>Zentrale Frage</td>
+  <td>Wie entstehen ähnliche falsche Erinnerungen?</td>
+  <td>Warum entsteht ein Gefühl der Vertrautheit?</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Diskutiere anschließend:</strong></p>
+<ol>
+<li>Sind beide Phänomene Ausdruck derselben grundlegenden Funktionsweise des Gedächtnisses?</li>
+<li>Warum kann ein Déjà-vu subjektiv überzeugender sein als eine sachlich überprüfbare Erinnerung?</li>
+<li>Inwiefern beeinflusst Sprache, wie wir ein Erlebnis interpretieren?</li>
+<li>Warum verwechseln Menschen manchmal die Intensität eines Gefühls mit der Zuverlässigkeit einer Erinnerung?</li>
+<li>Welche Rolle spielen soziale Medien dabei, individuelle Erinnerungen zu kollektiven Überzeugungen zu machen?</li>
+</ol>
+<p>Versuche, in jeder Antwort mindestens eine Einschränkung, einen Gegensatz oder eine alternative Erklärung einzubauen.</p>
+<h2><strong>7. Kontroverse Diskussion: Ist unsere Erinnerung überhaupt zuverlässig? (10 Min.)</strong></h2>
+<h3><strong>Aufgabe 10 – Wähle eine Position</strong></h3>
+<h3><strong>These A</strong></h3>
+<p>„Das Gedächtnis ist kein Archiv, sondern ein rekonstruktiver Prozess. Deshalb sollten wir unseren Erinnerungen grundsätzlich misstrauen.“</p>
+<h3><strong>These B</strong></h3>
+<p>„Ohne ein gewisses Vertrauen in unsere Erinnerungen könnten wir weder Beziehungen aufrechterhalten noch aus der Vergangenheit lernen.“</p>
+<h3><strong>These C</strong></h3>
+<p>„Nicht die Erinnerung selbst ist das Problem, sondern unsere Unfähigkeit, zwischen Erinnerung, Interpretation und Beweis zu unterscheiden.“</p>
+<p><strong>Diskussionsregeln</strong></p>
+<ul>
+<li>Wähle eine These und begründe sie mit mindestens zwei Argumenten.</li>
+<li>Nenne einen möglichen Einwand gegen deine Position.</li>
+<li>Reagiere auf ein Gegenargument, ohne es zu vereinfachen.</li>
+<li>Formuliere zum Schluss eine differenzierte Schlussfolgerung.</li>
+</ul>
+<p><strong>C1-Redemittel für anspruchsvolle Argumentation</strong></p>
+<ul>
+<li>Ich halte diese These nur bedingt für überzeugend, denn …</li>
+<li>Man darf dabei nicht übersehen, dass …</li>
+<li>Das Argument greift meines Erachtens zu kurz, weil …</li>
+<li>Selbst wenn man davon ausgeht, dass …, bedeutet das noch lange nicht, dass …</li>
+<li>Entscheidend ist die Unterscheidung zwischen … und …</li>
+<li>Ich würde die These insofern präzisieren, als …</li>
+<li>Daraus lässt sich allenfalls ableiten, dass …</li>
+<li>Letztlich kommt es darauf an, inwiefern …</li>
+</ul>
+<h2><strong>8. Abschluss: Der eigene Standpunkt (5 Min.)</strong></h2>
+<h3><strong>Aufgabe 11 – Ein kurzes Schlussstatement</strong></h3>
+<p>Sprich zwei Minuten lang zu folgender Frage:</p>
+<p><strong>„Wenn sich meine Erinnerung und überprüfbare Fakten widersprechen, was sollte ich für glaubwürdiger halten – und warum?“</strong></p>
+<p>Verwende dabei:</p>
+<ul>
+<li>mindestens zwei Konjunktiv-II-Formen;</li>
+<li>eine Konstruktion mit <em>obwohl</em>, <em>selbst wenn</em> oder <em>wenngleich</em>;</li>
+<li>zwei Modalverben zur Formulierung von Vermutungen;</li>
+<li>mindestens drei Wörter aus dem Wortschatzteil.</li>
+</ul>
+<p>Beende dein Statement mit einem Gedanken, der deine ursprüngliche Position entweder bestätigt oder verändert.</p>
+<h2><strong>Lösungsschlüssel für die Grammatik</strong></h2>
+<p>Aufgabe 5 – Beispielantworten</p>
+<ol>
+<li><p>Es könnte sein, dass wir das Logo falsch in Erinnerung haben.</p>
+</li>
+<li><p>Obwohl ich sicher bin, die Szene schon einmal erlebt zu haben, kann ich mich nicht daran erinnern, wann das gewesen sein soll.</p>
+</li>
+<li><p>Möglicherweise sind unsere Erinnerungen von anderen Menschen beeinflusst worden.</p>
+</li>
+<li><p>Ohne die Erinnerung überprüft zu haben, könnte ich nicht behaupten, dass sie stimmt.</p>
+</li>
+<li><p>Ich hatte den Eindruck, die Situation schon einmal erlebt zu haben, obwohl sie tatsächlich neu war.</p>
+</li>
+<li><p>Selbst wenn es keine eindeutigen Belege für eine Veränderung gibt, halten manche Menschen an ihrer Überzeugung fest.</p>
+<p>Aufgabe 6 – Mögliche Lösungen</p>
+</li>
+<li><p>könnte</p>
+</li>
+<li><p>könnten</p>
+</li>
+<li><p>könnte</p>
+</li>
+<li><p>könnte</p>
+</li>
+<li><p>kann</p>
+</li>
+<li><p>könnte</p>
+<p>Bei den Modalverben hängt die beste Lösung vom beabsichtigten Grad der Sicherheit ab. Bei Aufgabe 6 sind daher auch andere grammatisch passende Formen möglich, wenn sie sinnvoll begründet werden.</p>
+</li>
+</ol>
+<p><strong>Методична порада:</strong> на цьому уроці я б не витрачала час на довгі пояснення про кожне явище. Нехай учень спочатку висловить власну гіпотезу, потім спробує її захистити, почує контраргумент і лише тоді уточнить свою позицію. Саме цей цикл створює справжнє C1-говоріння, а граматика працює як інструмент для точного формулювання думок.</p>
+</div><div class="endnote">Ein Gedanke zum Mitnehmen: Wie verändert sich eine Überzeugung, wenn wir bereit sind, Erinnerung, Interpretation und Beweis voneinander zu unterscheiden?</div><div class="actions bottom-actions"><button onclick="saveWorkbook()">Antworten speichern</button><button onclick="sendWorkbook()" class="primary">Antworten senden</button><span class="send-status" id="bottomSendStatus" role="status" aria-live="polite"></span></div></article></main></div>
+<div class="thankyou-overlay" id="thankYouModal" hidden><canvas id="fireworksCanvas" aria-hidden="true"></canvas><div class="thankyou-card" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle" tabindex="-1"><div class="thankyou-star" aria-hidden="true">✧</div><div class="eyebrow">Dein Workbook wurde abgeschickt</div><h2 id="thankYouTitle">VIELEN DANK</h2><p>Deine Antworten sind angekommen. Danke fürs Mitdenken!</p><button class="primary" id="closeThankYou" type="button">Weiter üben</button></div></div>
+<script>
+const content=document.getElementById('content');
+// Build a compact table of contents from the original section headings.
+const nav=document.getElementById('navigation');
+content.querySelectorAll('h2').forEach((h,i)=>{const id='section-'+(i+1);h.id=id;const a=document.createElement('a');a.href='#'+id;a.textContent=h.textContent.replace(/^\d+\.\s*/, '');nav.appendChild(a);});
+// Make the four agreement positions in Aufgabe 1 clickable and save one choice per statement.
+const headings=[...content.querySelectorAll('h3')].filter(h=>/^Aufgabe\s+\d+/i.test(h.textContent.trim()));
+const positionStorageKey='mandela-deja-vu-positionen-v1';
+let positionAnswers={};try{positionAnswers=JSON.parse(localStorage.getItem(positionStorageKey)||'{}')}catch(error){}
+const firstTask=headings.find(h=>/^Aufgabe\s+1\b/.test(h.textContent.trim()));
+if(firstTask){let node=firstTask.nextElementSibling,statements=[];while(node&&!node.matches('h2,h3')){if(node.matches('p')&&/^\d+\./.test(node.textContent.trim()))statements.push(node);node=node.nextElementSibling}statements.forEach((statement,index)=>{let next=statement.nextElementSibling,options=[];while(next&&next.matches('p')&&/^Stimme\b/.test(next.textContent.trim())&&options.length<4){options.push(next);next=next.nextElementSibling}const group=document.createElement('div');group.className='position-question';group.setAttribute('role','group');group.setAttribute('aria-label',`Position zu Aussage ${index+1}`);const prompt=document.createElement('strong');prompt.textContent='Wie sehr stimmst du zu?';const choices=document.createElement('div');choices.className='position-options';options.forEach(option=>{const button=document.createElement('button');button.type='button';button.className='position-choice';button.textContent=option.textContent.trim();button.dataset.statement=String(index+1);button.setAttribute('aria-pressed',String(positionAnswers[index+1]===button.textContent));button.addEventListener('click',()=>{positionAnswers[index+1]=button.textContent;choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));try{localStorage.setItem(positionStorageKey,JSON.stringify(positionAnswers))}catch(error){}});choices.appendChild(button)});group.append(prompt,choices);statement.after(group);options.forEach(option=>option.remove());const reflection=next;if(reflection&&reflection.matches('p')){const box=document.createElement('section');box.className='task-workspace';const label=document.createElement('label');label.textContent=`Begründung zu Aussage ${index+1}`;const area=document.createElement('textarea');area.placeholder='Begründe deine Position ausführlich …';area.dataset.key=`mandela-position-begruendung-${index+1}`;area.dataset.answer=`Aufgabe 1 — Begründung zu Aussage ${index+1}`;area.setAttribute('aria-label',area.dataset.answer);try{area.value=localStorage.getItem(area.dataset.key)||''}catch(error){}area.addEventListener('input',()=>{try{localStorage.setItem(area.dataset.key,area.value)}catch(error){}});box.append(label,area);reflection.after(box)}})}
+// Add an editable note field after each exercise, keeping the workbook's original layout.
+headings.forEach((h,i)=>{let n=h.nextElementSibling;while(n&&!(n.matches('h2,h3')))n=n.nextElementSibling;const box=document.createElement('section');box.className='task-workspace';const label=document.createElement('label');label.textContent='Deine Notizen · '+h.textContent.trim();const area=document.createElement('textarea');area.placeholder='Hier kannst du Ideen, Argumente und Formulierungen festhalten …';area.dataset.key='mandela-workbook-'+i;area.dataset.answer=h.textContent.trim();area.setAttribute('aria-label',area.dataset.answer);try{area.value=localStorage.getItem(area.dataset.key)||''}catch(error){}area.addEventListener('input',()=>{try{localStorage.setItem(area.dataset.key,area.value)}catch(error){}});const small=document.createElement('small');small.textContent='Deine Eingaben bleiben in diesem Browser gespeichert.';box.append(label,area,small);if(n)n.parentNode.insertBefore(box,n);else content.appendChild(box)});
+function toggleAnswers(){document.querySelectorAll('.task-workspace').forEach(x=>x.hidden=!x.hidden)}
+function collectAnswers(){const answers={};document.querySelectorAll('.task-workspace textarea').forEach(area=>{const value=area.value.trim();if(value)answers[area.dataset.answer||area.dataset.key]=value});Object.entries(positionAnswers).forEach(([number,value])=>{answers[`Aufgabe 1 — Aussage ${number} — Position`]=value});return answers}
+function setSendStatus(message){document.querySelectorAll('#sendStatus,#bottomSendStatus').forEach(el=>el.textContent=message)}
+function saveWorkbook(){try{document.querySelectorAll('.task-workspace textarea').forEach(area=>localStorage.setItem(area.dataset.key,area.value));localStorage.setItem(positionStorageKey,JSON.stringify(positionAnswers));setSendStatus('Deine Antworten wurden in diesem Browser gespeichert.')}catch(error){setSendStatus('Speichern ist in diesem Browser nicht verfügbar.')}}
+function clearAnswers(){if(!confirm('Alle gespeicherten Antworten wirklich löschen?'))return;document.querySelectorAll('.task-workspace textarea').forEach(area=>{try{localStorage.removeItem(area.dataset.key)}catch(error){}area.value=''});positionAnswers={};try{localStorage.removeItem(positionStorageKey)}catch(error){}document.querySelectorAll('.position-choice').forEach(button=>button.setAttribute('aria-pressed','false'));setSendStatus('')}
+async function sendWorkbook(){const buttons=[...document.querySelectorAll('.actions button[onclick="sendWorkbook()"]')];buttons.forEach(button=>button.disabled=true);setSendStatus('Deine Antworten werden gesendet …');try{const response=await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Mandela-Effekt & Déjà-vu · C1 Workbook',answers:collectAnswers()})});const result=await response.json();if(!response.ok)throw new Error(result.error||'Senden fehlgeschlagen.');setSendStatus('Deine Antworten wurden gesendet.');openThankYou()}catch(error){setSendStatus(error.message||'Senden nicht möglich. Bitte später erneut versuchen.')}finally{buttons.forEach(button=>button.disabled=false)}}
+let previousFocus=null,fireworkFrame=0,fireworkResize=null;
+function openThankYou(){const modal=document.getElementById('thankYouModal');previousFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('closeThankYou').focus();startCelebration()}
+function closeThankYou(){const modal=document.getElementById('thankYouModal');if(modal.hidden)return;modal.hidden=true;document.body.style.overflow='';cancelAnimationFrame(fireworkFrame);if(fireworkResize)window.removeEventListener('resize',fireworkResize);const canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);modal.querySelectorAll('.confetti').forEach(piece=>piece.remove());if(previousFocus?.focus)previousFocus.focus()}
+function startCelebration(){const modal=document.getElementById('thankYouModal'),canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2);let width=0,height=0,frame=0;const colors=['#766482','#b5a2c6','#f1c978','#e9989a','#91b89a','#91c7d7'],particles=[];fireworkResize=()=>{width=window.innerWidth;height=window.innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0)};fireworkResize();window.addEventListener('resize',fireworkResize);for(let i=0;i<105;i++){const piece=document.createElement('i');piece.className='confetti';piece.style.setProperty('--x',Math.random()*100+'%');piece.style.setProperty('--color',colors[i%colors.length]);piece.style.setProperty('--duration',2.8+Math.random()*2+'s');piece.style.setProperty('--delay',Math.random()*.8+'s');piece.style.setProperty('--drift',`${Math.random()*180-90}px`);piece.style.setProperty('--spin',`${Math.random()*1100-550}deg`);modal.appendChild(piece)}function burst(x,y){for(let i=0;i<50;i++){const angle=Math.PI*2*i/50,speed=1.2+Math.random()*3.4;particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:65+Math.random()*35,max:100,color:colors[Math.floor(Math.random()*colors.length)],size:1.5+Math.random()*2.5})}}function animate(){if(modal.hidden)return;ctx.clearRect(0,0,width,height);if(frame===3)burst(width*.27,height*.34);if(frame===41)burst(width*.73,height*.29);if(frame===79)burst(width*.5,height*.43);for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.vx*=.993;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.globalAlpha=1;frame++;if(frame<235)fireworkFrame=requestAnimationFrame(animate);else ctx.clearRect(0,0,width,height)}animate()}
+document.getElementById('closeThankYou').addEventListener('click',closeThankYou);document.getElementById('thankYouModal').addEventListener('click',event=>{if(event.target.id==='thankYouModal')closeThankYou()});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeThankYou()});
+</script></body></html>

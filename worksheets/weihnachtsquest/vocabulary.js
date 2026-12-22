@@ -16,7 +16,7 @@ function newPractice() {
   for(let i=0;i<order.length;i+=4) groups.push({de:order.slice(i,i+4),uk:shuffle(order.slice(i,i+4))});
   const choiceIds=sentenceOrder.slice(0,4), options={};
   choiceIds.forEach(id=>{ options[id]=shuffle([id,...shuffle(ids.filter(n=>n!==id)).slice(0,2)]); });
-  const exercise=queue=>({queue,passed:[],attempts:{},pending:null});
+  const exercise=queue=>({queue,passed:[],attempts:{},drafts:{},pending:null});
   return {stage:0,unlocked:0,groups,round:0,pairs:[],pairPick:null,pairErrors:0,
     picture:exercise(pictureOrder),sentence:exercise(sentenceOrder),choiceIds,options,
     history:[],own:'',ownId:0,name:'',sent:false};
@@ -24,6 +24,7 @@ function newPractice() {
 let practice;
 try { practice=JSON.parse(localStorage.getItem(lexStorage) || 'null'); } catch (_) {}
 if(!practice || !Array.isArray(practice.groups) || !practice.picture || !practice.sentence) practice=newPractice();
+for(const kind of ['picture','sentence']) practice[kind].drafts ||= {};
 function savePractice() { try { localStorage.setItem(lexStorage,JSON.stringify(practice)); } catch (_) {} }
 function say(text='',good=false) { feedback.textContent=text; feedback.className='notice'+(good?' good':''); }
 function speakWord(id) {
@@ -47,13 +48,15 @@ function renderNav() {
   document.getElementById('vocab-stage-label').textContent=practice.stage<4?`Етап ${practice.stage+1} із 4`:'Підсумок';
   const count=practice.stage===0?`${lex.length} слів`:practice.stage===1?`${practice.pairs.length} із ${lex.length} пар`:
     practice.stage===2?`${practice.picture.passed.length} із ${lex.length} слів`:
-    practice.stage===3?`${practice.sentence.passed.length} із ${lex.length} речень`:'Усі етапи завершено';
+    practice.stage===3?`${practice.sentence.passed.length} із ${lex.length} речень`:'Власне речення';
   document.getElementById('vocab-count').textContent=count;
-  const fraction=practice.stage===0?0:practice.stage===1?(.25+.25*practice.pairs.length/lex.length):
-    practice.stage===2?(.5+.25*practice.picture.passed.length/lex.length):practice.stage===3?(.75+.25*practice.sentence.passed.length/lex.length):1;
+  const fraction=(practice.pairs.length+practice.picture.passed.length+practice.sentence.passed.length)/(3*lex.length);
   document.getElementById('vocab-bar').style.width=`${fraction*100}%`;
-  document.getElementById('vocab-nav').innerHTML=stages.map((name,i)=>`<button class="vocab-tab" type="button" data-stage="${i}" ${i>practice.unlocked?'disabled':''} ${practice.stage===i?'aria-current="step"':''}>${i+1}. ${name}</button>`).join('')+
-    (practice.unlocked>=4?`<button class="vocab-tab" type="button" data-stage="4" ${practice.stage===4?'aria-current="step"':''}>Підсумок</button>`:'');
+  document.getElementById('vocab-nav').innerHTML=stages.map((name,i)=>`<button class="vocab-tab" type="button" data-stage="${i}" ${practice.stage===i?'aria-current="step"':''}>${i+1}. ${name}</button>`).join('')+
+    `<button class="vocab-tab" type="button" data-stage="4" ${practice.stage===4?'aria-current="step"':''}>Власне речення</button>`;
+  document.getElementById('vocab-bottom-nav').innerHTML=
+    (practice.stage>0?`<button class="vocab-secondary" type="button" data-stage="${practice.stage-1}">← Попередній етап</button>`:'')+
+    (practice.stage<4?`<button class="vocab-primary" type="button" data-stage="${practice.stage+1}">Наступний етап →</button>`:'');
 }
 function renderStudy() {
   panel.innerHTML=heading('Познайомся зі словами','Розглянь картки та прослухай німецьку вимову. На наступних етапах підказок стане менше.')+
@@ -69,10 +72,9 @@ function renderMatch() {
     const matched=practice.pairs.includes(id), picked=practice.pairPick===id && lang==='de';
     return `<button type="button" class="pair-btn ${matched?'matched':''}" data-pair="${lang}" data-id="${id}" aria-pressed="${picked}" ${matched?'disabled':''}>${matched?'✓ ':''}${esc(lang==='de'?lex[id].word:lex[id].uk)}</button>`;
   }).join('')}</div>`;
-  const finished=group.de.every(id=>practice.pairs.includes(id));
   panel.innerHTML=heading('З’єднай слово з перекладом',`Група ${practice.round+1} із ${practice.groups.length}. Обери німецьке слово, а потім його переклад.`)+
     `<div class="pair-board">${column(group.de,'de')}${column(group.uk,'uk')}</div>`+
-    (finished?buttons(primary('next-group','Наступна група →')):'');
+    buttons(`<button type="button" class="vocab-secondary" data-group="${practice.round-1}" ${practice.round===0?'disabled':''}>← Група</button><button type="button" class="vocab-secondary" data-group="${practice.round+1}" ${practice.round===practice.groups.length-1?'disabled':''}>Група →</button>`);
 }
 function normalize(s) {
   return String(s).trim().toLocaleLowerCase('de').replace(/[.!?]+$/,'').replace(/ae/g,'ä').replace(/oe/g,'ö').replace(/ue/g,'ü').replace(/ß/g,'ss');
@@ -95,13 +97,15 @@ function renderExercise(kind) {
   } else if(choose) {
     controls=`<div class="answer-options">${practice.options[id].map(n=>`<button type="button" class="vocab-secondary" data-answer="${n}">${esc(lex[n].answer)}</button>`).join('')}</div>`;
   } else {
-    controls=`<form class="answer-form" id="lex-answer"><label class="sr-only" for="answer-word">Німецьке слово</label><input id="answer-word" name="answer" placeholder="Введи слово німецькою" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="vocab-primary vocab-submit" type="submit">Перевірити</button></form>`;
+    controls=`<form class="answer-form" id="lex-answer"><label class="sr-only" for="answer-word">Німецьке слово</label><input id="answer-word" name="answer" value="${esc(exercise.drafts[id] || '')}" placeholder="Введи слово німецькою" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="vocab-primary vocab-submit" type="submit">Перевірити</button></form>`;
   }
+  if(!pending && exercise.queue.length>1) controls+=buttons('<button type="button" class="vocab-secondary" data-action="previous-word">← Інше завдання</button><button type="button" class="vocab-secondary" data-action="skip-word">Наступне завдання →</button>');
   panel.innerHTML=heading(picture?'Згадай слово за картинкою':'Доповни речення',picture?'Розглянь картинку й введи німецьке слово. Для іменників можеш додати артикль.':choose?'Обери слово, яке підходить до пропуску.':'Введи пропущене слово самостійно.')+
     `<div class="exercise-card"><p class="hint">Опрацьовано ${exercise.passed.length} із ${lex.length}</p>${content}${controls}</div>`;
 }
 function renderFinish() {
   panel.innerHTML=heading('Власне речення','Обери слово й напиши з ним своє речення німецькою.')+
+    `<p class="hint">З’єднано ${practice.pairs.length} із ${lex.length} пар · Згадано ${practice.picture.passed.length} із ${lex.length} слів · Доповнено ${practice.sentence.passed.length} із ${lex.length} речень.</p>`+
     `<label for="own-word">Слово</label><select id="own-word" class="own-sentence">${lex.map((w,i)=>`<option value="${i}" ${i===Number(practice.ownId)?'selected':''}>${esc(w.word)}</option>`).join('')}</select>`+
     `<label for="own-text">Твоє речення</label><textarea id="own-text" class="own-sentence" placeholder="Schreibe einen Satz auf Deutsch …">${esc(practice.own)}</textarea>`+
     `<label for="own-name">Ім’я (необов’язково)</label><input class="own-sentence" id="own-name" value="${esc(practice.name)}" placeholder="Ім’я">`+
@@ -171,6 +175,8 @@ document.addEventListener('click',event=>{
   if(audio) { speakWord(Number(audio.dataset.audio)); return; }
   const tab=event.target.closest('[data-stage]');
   if(tab && !tab.disabled) { navigate(Number(tab.dataset.stage)); return; }
+  const group=event.target.closest('[data-group]');
+  if(group && !group.disabled) { practice.round=Number(group.dataset.group); practice.pairPick=null; savePractice(); renderMatch(); say(); return; }
   const pair=event.target.closest('[data-pair]');
   if(pair && !pair.disabled) {
     const id=Number(pair.dataset.id);
@@ -191,7 +197,16 @@ document.addEventListener('click',event=>{
   if(!action) return;
   switch(action.dataset.action) {
     case 'start-match': unlock(1); break;
-    case 'next-group': practice.round=Math.min(practice.round+1,practice.groups.length-1); savePractice(); render(); say(); break;
+    case 'skip-word': {
+      const exercise=practice.stage===2?practice.picture:practice.sentence;
+      if(!exercise.pending && exercise.queue.length>1) { exercise.queue.push(exercise.queue.shift()); savePractice(); render(); say(); }
+      break;
+    }
+    case 'previous-word': {
+      const exercise=practice.stage===2?practice.picture:practice.sentence;
+      if(!exercise.pending && exercise.queue.length>1) { exercise.queue.unshift(exercise.queue.pop()); savePractice(); render(); say(); }
+      break;
+    }
     case 'start-picture': unlock(2); break;
     case 'start-sentence': unlock(3); break;
     case 'start-finish': unlock(4); break;
@@ -206,6 +221,10 @@ document.addEventListener('submit',event=>{
   if(event.target.id==='lex-answer') { event.preventDefault(); const answer=event.target.elements.answer.value.trim(); if(answer) submitExercise(answer); }
 });
 document.addEventListener('input',event=>{
+  if(event.target.id==='answer-word' && (practice.stage===2 || practice.stage===3)) {
+    const exercise=practice.stage===2?practice.picture:practice.sentence;
+    exercise.drafts[exercise.queue[0]]=event.target.value; savePractice();
+  }
   if(event.target.id==='own-text') { practice.own=event.target.value; practice.sent=false; savePractice(); }
   if(event.target.id==='own-name') { practice.name=event.target.value; savePractice(); }
 });

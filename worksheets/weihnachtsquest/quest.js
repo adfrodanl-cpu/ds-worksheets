@@ -100,21 +100,20 @@ function renderNavigation() {
   const count = state.done.filter(Boolean).length;
   document.getElementById('progress-text').textContent = `${count} von 5 Stationen`;
   document.getElementById('progress-bar').style.width = `${count*20}%`;
-  const firstOpen = state.done.findIndex(d => !d);
-  document.getElementById('stations').innerHTML = titles.map((title,i) => `<button type="button" class="step ${state.current===i?'active':''} ${state.done[i]?'done':''}" data-step="${i}" ${firstOpen >= 0 && i > firstOpen ? 'disabled' : ''} ${state.current===i?'aria-current="step"':''}>${state.done[i]?'✓ ':''}${i+1}. ${title}</button>`).join('');
+  document.getElementById('stations').innerHTML = titles.map((title,i) => `<button type="button" class="step ${state.current===i?'active':''} ${state.done[i]?'done':''}" data-step="${i}" ${state.current===i?'aria-current="step"':''}>${state.done[i]?'✓ ':''}${i+1}. ${title}</button>`).join('');
 }
 function renderActions() {
   if (state.current === 5) {
     actions.innerHTML = `<button class="secondary" type="button" data-action="back">Zurück</button><button class="primary" type="button" data-action="send">Antworten senden</button>`;
   } else {
-    actions.innerHTML = `${state.current > 0 ? '<button class="secondary" type="button" data-action="back">Zurück</button>' : '<span></span>'}<button class="primary" type="button" data-action="check">Station abschließen →</button>`;
+    actions.innerHTML = `<div class="choices"><button class="secondary" type="button" data-step="${state.current-1}" ${state.current===0?'disabled':''}>← Vorherige Station</button><button class="secondary" type="button" data-step="${state.current+1}" ${state.current===4?'disabled':''}>Nächste Station →</button></div><button class="primary" type="button" data-action="check">Station abschließen</button>${state.done.every(Boolean)?'<button class="primary" type="button" data-step="5">Zum Abschluss</button>':''}`;
   }
 }
 function render() { renderStation(); renderNavigation(); renderActions(); }
 function go(n) { state.current = n; persist(); render(); message(); station.scrollIntoView({behavior:'smooth',block:'start'}); }
 function record(key, label, answer) {
   state.entries[key] = {label, value:answer};
-  if (state.current < 5) { state.done[state.current] = false; renderNavigation(); }
+  if (state.current < 5) { state.done[state.current] = false; renderNavigation(); renderActions(); }
   persist();
 }
 function validate() {
@@ -157,7 +156,7 @@ document.addEventListener('click', async event => {
   if (action.dataset.action === 'back') { go(Math.max(0,state.current-1)); return; }
   if (action.dataset.action === 'check' && validate()) {
     state.done[state.current] = true;
-    const next = state.current === 4 ? (state.done.every(Boolean) ? 5 : state.done.findIndex(d => !d)) : state.current+1;
+    const next = state.done.every(Boolean) ? 5 : state.current < 4 ? state.current+1 : state.done.findIndex(d => !d);
     go(next); message('Gut gemacht! Buchstabe gesammelt.',true); return;
   }
   if (action.dataset.action === 'send') {

@@ -92,7 +92,7 @@ function renderExercise(kind) {
     `<p class="sentence" lang="de">${esc(word.sentence)}</p>`;
   let controls='';
   if(pending) {
-    controls=`<div class="result-box ${pending.correct?'':'wrong'}" tabindex="-1"><strong>${pending.correct?'Правильно!':'Спробуємо ще раз пізніше.'}</strong><br><span lang="de">${esc(word.word)}</span> · ${esc(word.uk)}</div>`+
+    controls=`<div class="result-box ${pending.correct?'':'wrong'}" tabindex="-1"><strong ${pending.correct?'lang="de"':''}>${pending.correct?'Gut gemacht!':'Спробуємо ще раз пізніше.'}</strong><br><span lang="de">${esc(word.word)}</span> · ${esc(word.uk)}</div>`+
       buttons(`<button type="button" class="vocab-secondary" data-audio="${id}">▶ Слухати</button>${primary('next-item','Далі →')}`);
   } else if(choose) {
     controls=`<div class="answer-options">${practice.options[id].map(n=>`<button type="button" class="vocab-secondary" data-answer="${n}">${esc(lex[n].answer)}</button>`).join('')}</div>`;
@@ -109,7 +109,8 @@ function renderFinish() {
     `<label for="own-word">Слово</label><select id="own-word" class="own-sentence">${lex.map((w,i)=>`<option value="${i}" ${i===Number(practice.ownId)?'selected':''}>${esc(w.word)}</option>`).join('')}</select>`+
     `<label for="own-text">Твоє речення</label><textarea id="own-text" class="own-sentence" placeholder="Schreibe einen Satz auf Deutsch …">${esc(practice.own)}</textarea>`+
     `<label for="own-name">Ім’я (необов’язково)</label><input class="own-sentence" id="own-name" value="${esc(practice.name)}" placeholder="Ім’я">`+
-    buttons(primary('send','Надіслати відповіді'))+
+    `<p id="own-praise" class="result-box" lang="de" ${practice.ownConfirmed?'':'hidden'}>Gut gemacht!</p>`+
+    buttons('<button type="button" class="vocab-secondary" data-action="confirm-own">Готово</button>'+primary('send','Надіслати відповіді'))+
     `<p class="vocab-finish">${practice.sent?'Відповіді надіслано.':''}</p>`+
     buttons('<button type="button" class="vocab-secondary" data-action="restart">Почати нове повторення</button>');
 }
@@ -166,7 +167,7 @@ async function sendPractice(button) {
     const response=await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Weihnachtsquest · Вивчення лексики',answers})});
     const result=await response.json();
     if(!response.ok) throw new Error(result.error || 'Не вдалося надіслати.');
-    practice.sent=true; savePractice(); render(); say('Дякуємо! Відповіді надіслано.',true);
+    practice.sent=true; practice.ownConfirmed=true; savePractice(); render(); say('Gut gemacht! Відповіді надіслано.',true);
   } catch(error) { say(error.message || 'Не вдалося надіслати.'); }
   finally { button.disabled=false; }
 }
@@ -212,6 +213,9 @@ document.addEventListener('click',event=>{
     case 'start-finish': unlock(4); break;
     case 'next-item': advanceExercise(); break;
     case 'send': sendPractice(action); break;
+    case 'confirm-own':
+      if(!practice.own.trim()) { say('Спочатку напиши власне речення.'); break; }
+      practice.ownConfirmed=true; savePractice(); renderFinish(); say(); break;
     case 'restart':
       if(confirm('Почати нове повторення? Поточний прогрес буде очищено.')) { practice=newPractice(); savePractice(); navigate(0); }
       break;
@@ -225,7 +229,11 @@ document.addEventListener('input',event=>{
     const exercise=practice.stage===2?practice.picture:practice.sentence;
     exercise.drafts[exercise.queue[0]]=event.target.value; savePractice();
   }
-  if(event.target.id==='own-text') { practice.own=event.target.value; practice.sent=false; savePractice(); }
+  if(event.target.id==='own-text') {
+    practice.own=event.target.value; practice.sent=false; practice.ownConfirmed=false;
+    const praise=document.getElementById('own-praise'); if(praise) praise.hidden=true;
+    savePractice();
+  }
   if(event.target.id==='own-name') { practice.name=event.target.value; savePractice(); }
 });
 document.addEventListener('change',event=>{

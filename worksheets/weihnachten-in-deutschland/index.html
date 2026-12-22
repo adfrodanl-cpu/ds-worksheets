@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5f6">
+  <title>Lesen · Weihnachten in Deutschland</title>
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="lesson.js"></script>
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-text"><p class="eyebrow">Deutsch · Lesen</p><h1>Weihnachten in<br><em>Deutschland</em></h1><p>Verbinde Anzeigen mit Situationen und entdecke, wie sich Weihnachten verändern kann.</p></div>
+    <img src="wintermarkt.svg" alt="Verschneiter Weihnachtsmarkt mit beleuchteten Häusern">
+  </header>
+  <main>
+    <nav class="part-nav" aria-label="Teile der Seite">
+      <a href="#anzeigen">1 · Anzeigen</a><a href="#text">2 · Lesetext</a><a href="#aussagen">3 · Aussagen</a><a href="#wortschatz">4 · Wortschatz</a>
+    </nav>
+    <section id="anzeigen" class="lesson-section">
+      <p class="eyebrow">Teil 1</p><h2>Anzeige und Situation</h2>
+      <p>Lesen Sie die Situationen 1–5 und die Anzeigen A–H. Welche Anzeige passt zu welcher Situation? Einige Anzeigen bleiben übrig. Falls keine Anzeige passt, wählen Sie „Keine passende Anzeige“.</p>
+      <p class="tip">Ziehen Sie eine Anzeige zur passenden Situation. Sie können auch zuerst eine Karte und dann die passende Karte anklicken.</p>
+      <div class="board" id="board">
+        <svg id="connections" aria-hidden="true"></svg>
+        <div class="column"><h3>Situationen</h3><div id="situations"></div></div>
+        <div class="column"><h3>Anzeigen</h3><div id="ads"></div></div>
+      </div>
+      <div class="section-actions"><button type="button" data-check="1">Zuordnungen überprüfen</button><button class="quiet" type="button" id="reset-matches">Verbindungen löschen</button></div>
+      <p class="feedback" id="feedback1" role="status"></p>
+    </section>
+    <section id="text" class="lesson-section">
+      <p class="eyebrow">Teil 2</p><h2>Einen längeren Text verstehen</h2>
+      <p>Lesen Sie den Text und lösen Sie die Aufgaben 6–10. Wählen Sie jeweils die richtige Antwort: a, b oder c.</p>
+      <article class="reading">
+        <h3>Weihnachten muss nicht perfekt sein</h3><p class="source">Ein Erfahrungsbericht aus einem deutschen Online-Magazin</p>
+        <p>Als Kind war Weihnachten für mich die schönste Zeit des Jahres. Wochen vorher schrieb ich meinen Wunschzettel, suchte mit meiner Mutter einen Weihnachtsbaum aus und half beim Backen von Plätzchen. Am Heiligabend gab es ein großes Abendessen, danach wurden Geschenke ausgepackt. Alles schien selbstverständlich zu sein. Ich dachte, dass Weihnachten immer so aussehen würde.</p>
+        <p>Als ich älter wurde, änderte sich das allerdings. Ich zog in eine andere Stadt, begann zu arbeiten und hatte immer weniger Zeit. Im Dezember war im Büro besonders viel los, und auch privat musste ich zahlreiche Dinge erledigen. Trotzdem wollte ich an unseren Familientraditionen festhalten. Schließlich sollte Weihnachten genauso schön werden wie früher.</p>
+        <p>Das führte jedes Jahr zu Stress. Ich kaufte Geschenke oft erst wenige Tage vor dem Fest, stand stundenlang in der Küche und ärgerte mich, wenn etwas nicht nach Plan lief. Einmal verbrannte der Kuchen, während ich gleichzeitig versuchte, das Wohnzimmer aufzuräumen und einen Verwandten am Telefon zu beruhigen. Als meine Familie schließlich ankam, war ich so erschöpft, dass ich das Essen kaum genießen konnte.</p>
+        <p>Der Wendepunkt kam vor drei Jahren. Meine Schwester hatte kurzfristig eine Reise absagen müssen und konnte deshalb nicht wie geplant zu uns kommen. Zuerst war ich enttäuscht. Ich hatte bereits alles vorbereitet und befürchtete, dass das Fest ohne sie nicht richtig sein würde. Dann schlug mein Vater vor, die Pläne einfach zu ändern. Wir bestellten einen Teil des Essens, machten einen langen Spaziergang und spielten am Abend gemeinsam Karten.</p>
+        <p>Überraschenderweise war es eines der schönsten Weihnachtsfeste, an die ich mich erinnern kann. Niemand musste den ganzen Tag in der Küche verbringen. Wir hatten Zeit, miteinander zu reden, und niemand regte sich darüber auf, dass nicht alles perfekt war. Mir wurde klar, dass ich mich jahrelang mehr auf die Vorbereitung als auf das eigentliche Fest konzentriert hatte.</p>
+        <p>Seitdem plane ich Weihnachten anders. Ich bespreche mit meiner Familie vorher, was uns wirklich wichtig ist. Manche Aufgaben verteilen wir, andere lassen wir ganz weg. Wir kaufen weniger Geschenke und vereinbaren manchmal sogar, uns überhaupt nichts zu schenken. Stattdessen unternehmen wir etwas zusammen oder unterstützen eine Organisation, die Menschen hilft, denen es nicht so gut geht.</p>
+        <p>Natürlich klappt auch heute nicht immer alles. Manchmal ist ein Zug verspätet, jemand wird krank oder ein Gericht gelingt nicht. Früher hätte mich so etwas den ganzen Abend beschäftigt. Heute versuche ich, flexibel zu bleiben. Wenn etwas schiefgeht, überlegen wir gemeinsam, welche Lösung möglich ist.</p>
+        <p>Ich möchte damit nicht sagen, dass Traditionen unwichtig sind. Im Gegenteil: Sie können Menschen verbinden und schöne Erinnerungen schaffen. Aber Traditionen sollten uns nicht dazu zwingen, jedes Jahr genau dasselbe zu tun. Für mich bedeutet Weihnachten heute vor allem, Zeit mit Menschen zu verbringen, die mir wichtig sind. Ob es dabei Gänsebraten oder Pizza gibt, spielt eigentlich keine große Rolle.</p>
+      </article>
+      <div id="questions2" class="questions"></div>
+      <div class="section-actions"><button type="button" data-check="2">Antworten überprüfen</button></div><p class="feedback" id="feedback2" role="status"></p>
+    </section>
+    <section id="aussagen" class="lesson-section">
+      <p class="eyebrow">Teil 3</p><h2>Aussagen verstehen</h2>
+      <p>Lesen Sie die Aussagen 11–15. Entscheiden Sie, ob die Aussage mit dem Text übereinstimmt.</p>
+      <div id="questions3" class="questions"></div>
+      <div class="section-actions"><button type="button" data-check="3">Antworten überprüfen</button></div><p class="feedback" id="feedback3" role="status"></p>
+    </section>
+    <section id="wortschatz" class="lesson-section">
+      <p class="eyebrow">Teil 4</p><h2>Wortschatz im Kontext</h2>
+      <p>Welche Bedeutung haben die Wörter im Text? Wählen Sie die passende Erklärung.</p>
+      <div id="questions4" class="questions"></div>
+      <div class="section-actions"><button type="button" data-check="4">Antworten überprüfen</button></div><p class="feedback" id="feedback4" role="status"></p>
+    </section>
+    <div class="submit-area"><label for="student">Dein Name <span>(optional)</span></label><input id="student" autocomplete="name" placeholder="Name"><button type="button" id="send">Antworten senden</button><p id="send-status" class="feedback" role="status"></p></div>
+  </main>
+</body>
+</html>

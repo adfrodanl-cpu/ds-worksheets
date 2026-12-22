@@ -88,11 +88,13 @@ function renderExercise(kind) {
   const id=exercise.pending?.id ?? exercise.queue[0], word=lex[id];
   const pending=exercise.pending;
   const choose=!picture && practice.choiceIds.includes(id) && !exercise.attempts[id];
+  const [before,after='']=word.sentence.split('…');
+  const sentence=pending?.correct ? `${esc(before)}<mark class="filled-word">${esc(word.answer)}</mark>${esc(after)}` : esc(word.sentence);
   const content=picture?`<div class="art-wrap" role="img" aria-label="Картинка для пригадування">${artPicture(word.art)}</div>`:
-    `<p class="sentence" lang="de">${esc(word.sentence)}</p>`;
+    `<p class="sentence ${pending?.correct?'sentence-correct':''}" lang="de">${sentence}</p>`;
   let controls='';
   if(pending) {
-    controls=`<div class="result-box ${pending.correct?'':'wrong'}" tabindex="-1"><strong ${pending.correct?'lang="de"':''}>${pending.correct?'Gut gemacht!':'Спробуємо ще раз пізніше.'}</strong><br><span lang="de">${esc(word.word)}</span> · ${esc(word.uk)}</div>`+
+    controls=`<div class="result-box ${pending.correct?'':'wrong'}" tabindex="-1"><strong ${pending.correct?'lang="de"':''}>${pending.correct?'✓ Gut gemacht!':'Спробуємо ще раз пізніше.'}</strong><br><span lang="de">${esc(word.word)}</span> · ${esc(word.uk)}</div>`+
       buttons(`<button type="button" class="vocab-secondary" data-audio="${id}">▶ Слухати</button>${primary('next-item','Далі →')}`);
   } else if(choose) {
     controls=`<div class="answer-options">${practice.options[id].map(n=>`<button type="button" class="vocab-secondary" data-answer="${n}">${esc(lex[n].answer)}</button>`).join('')}</div>`;

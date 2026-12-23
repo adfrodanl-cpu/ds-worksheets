@@ -22,13 +22,15 @@
   </header>
   <main class="quest">
     <div class="progress-wrap" aria-label="Fortschritt">
-      <div class="progress-heading"><strong>Dein Weg zum Stern</strong><span id="progress-text">0 von 5 Stationen</span></div>
+      <div class="progress-heading"><strong>Dein Weg zum Stern</strong><span id="progress-text">0 von 5 Stationen</span><button class="secondary" type="button" data-action="send">Antworten an Telegram senden</button></div>
+      <p class="notice" data-send-notice role="status" aria-live="polite"></p>
       <div class="track"><div id="progress-bar"></div></div>
       <nav id="stations" aria-label="Stationen"></nav>
     </div>
     <article id="station" class="station" aria-live="polite"></article>
     <div class="quest-actions" id="quest-actions"></div>
-    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+    <div class="send-row"><button class="primary" type="button" data-action="send">Antworten an Telegram senden</button></div>
+    <p id="notice" class="notice" data-send-notice role="status" aria-live="polite"></p>
   </main>
   <dialog id="thanks" class="thanks">
     <div class="confetti" aria-hidden="true"></div>

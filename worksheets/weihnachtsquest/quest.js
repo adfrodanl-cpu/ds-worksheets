@@ -38,11 +38,10 @@ try {
 } catch (_) {}
 const station = document.getElementById('station');
 const actions = document.getElementById('quest-actions');
-const notice = document.getElementById('notice');
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const value = key => state.entries[key]?.value || '';
 function persist() { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {} }
-function message(text = '', good = false) { notice.textContent = text; notice.className = 'notice' + (good ? ' good' : ''); }
+function message(text = '', good = false) { document.querySelectorAll('[data-send-notice]').forEach(notice => { notice.textContent = text; notice.className = 'notice' + (good ? ' good' : ''); }); }
 function showThanks() {
   const dialog = document.getElementById('thanks');
   const confetti = dialog.querySelector('.confetti');
@@ -104,10 +103,52 @@ function renderNavigation() {
 }
 function renderActions() {
   if (state.current === 5) {
-    actions.innerHTML = `<button class="secondary" type="button" data-action="back">Zurück</button><button class="primary" type="button" data-action="send">Antworten senden</button>`;
+    actions.innerHTML = `<button class="secondary" type="button" data-action="back">Zurück</button>`;
   } else {
     actions.innerHTML = `<div class="choices"><button class="secondary" type="button" data-step="${state.current-1}" ${state.current===0?'disabled':''}>← Vorherige Station</button><button class="secondary" type="button" data-step="${state.current+1}" ${state.current===4?'disabled':''}>Nächste Station →</button></div><button class="primary" type="button" data-action="check">Station abschließen</button>${state.done.every(Boolean)?'<button class="primary" type="button" data-step="5">Zum Abschluss</button>':''}`;
   }
+}
+function importLocalDraft() {
+  if (location.protocol === 'file:' || !location.hash.startsWith('#draft=')) return;
+  try {
+    const draft = JSON.parse(decodeURIComponent(location.hash.slice(7)));
+    if (!draft.entries || typeof draft.entries !== 'object') throw new Error();
+    const entries = {};
+    for (const [key, entry] of Object.entries(draft.entries)) {
+      if (/^(match|truth|read|gap|speak|quiz)\d+$|^student$/.test(key) && typeof entry?.value === 'string' && typeof entry?.label === 'string') {
+        entries[key] = {label:entry.label.slice(0,100),value:entry.value.slice(0,2000)};
+      }
+    }
+    state.entries = {...state.entries, ...entries};
+    if (Array.isArray(draft.done) && draft.done.length === 5) state.done = draft.done.map(Boolean);
+    if (Number.isInteger(draft.current) && draft.current >= 0 && draft.current <= 5) state.current = draft.current;
+    if (Number.isInteger(draft.quizIndex) && draft.quizIndex >= 0 && draft.quizIndex < 5) state.quizIndex = draft.quizIndex;
+    persist();
+    history.replaceState(null,'',location.pathname + location.search);
+    message('Deine Eingaben sind übernommen. Du kannst sie jetzt an Telegram senden.',true);
+  } catch (_) { message('Die gespeicherten Eingaben konnten nicht übernommen werden.'); }
+}
+async function sendAnswers() {
+  const answers = Object.fromEntries(Object.values(state.entries).filter(e => e.value.trim()).map(e => [e.label,e.value]));
+  if (!Object.keys(answers).length) { message('Schreibe zuerst eine Antwort oder wähle eine Antwort aus.'); return; }
+  if (location.protocol === 'file:') {
+    const draft = encodeURIComponent(JSON.stringify(state));
+    message('Zum Senden öffnet sich die veröffentlichte Seite mit deinen Eingaben.');
+    location.href = 'https://ds-worksheets.vercel.app/worksheets/weihnachtsquest/#draft=' + draft;
+    return;
+  }
+  const buttons = [...document.querySelectorAll('[data-action="send"]')];
+  buttons.forEach(button => button.disabled = true);
+  message('Deine Antworten werden gesendet …');
+  try {
+    const completed = titles.filter((_,i) => state.done[i]);
+    const response = await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Weihnachtsquest · Der verschwundene Weihnachtsstern',answers,completed})});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Senden fehlgeschlagen.');
+    message('Deine Antworten wurden gesendet. Vielen Dank!',true);
+    showThanks();
+  } catch (error) { message(error.message || 'Senden nicht möglich. Bitte versuche es später erneut.'); }
+  finally { buttons.forEach(button => button.disabled = false); }
 }
 function render() { renderStation(); renderNavigation(); renderActions(); }
 function go(n) { state.current = n; persist(); render(); message(); station.scrollIntoView({behavior:'smooth',block:'start'}); }
@@ -160,17 +201,9 @@ document.addEventListener('click', async event => {
     go(next); message('Gut gemacht! Buchstabe gesammelt.',true); return;
   }
   if (action.dataset.action === 'send') {
-    action.disabled = true; message('Deine Antworten werden gesendet …');
-    const answers = Object.fromEntries(Object.values(state.entries).filter(e => e.value.trim()).map(e => [e.label,e.value]));
-    try {
-      const response = await fetch('/api/telegram-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:'Weihnachtsquest · Der verschwundene Weihnachtsstern',answers,completed:titles})});
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Senden fehlgeschlagen.');
-      message('Deine Antworten wurden gesendet. Vielen Dank!',true);
-      showThanks();
-    } catch (error) { message(error.message || 'Senden nicht möglich. Bitte versuche es später erneut.'); }
-    finally { action.disabled = false; }
+    await sendAnswers();
   }
 });
 mountWinterArt();
+importLocalDraft();
 render();
